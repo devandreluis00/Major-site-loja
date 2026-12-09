@@ -1,0 +1,138 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { ChevronLeft, ChevronRight, ShoppingCart } from "lucide-react";
+import { formatPrice, Product } from "@/lib/catalog";
+import { useStore } from "@/context/StoreContext";
+
+interface HeroCarouselProps {
+  items: Product[];
+}
+
+export function HeroCarousel({ items }: HeroCarouselProps) {
+  const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const { addToCart } = useStore();
+
+  const slides = items.length > 0 ? items : [];
+
+  useEffect(() => {
+    if (slides.length <= 1 || paused) return;
+    const timer = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % slides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [slides.length, paused]);
+
+  if (slides.length === 0) return null;
+
+  const active = slides[current % slides.length];
+
+  const prevSlide = () =>
+    setCurrent((prev) => (prev - 1 + slides.length) % slides.length);
+  const nextSlide = () => setCurrent((prev) => (prev + 1) % slides.length);
+
+  return (
+    <section
+      className="border-b border-white/10 bg-[#076461] px-4 py-6 xl:px-10"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="mx-auto max-w-[1760px]">
+        <div className="relative h-[360px] overflow-hidden rounded-xl bg-[#002c2b] shadow-2xl md:h-[560px]">
+          {slides.map((slide, index) => (
+            <div
+              key={slide.id}
+              className={`absolute inset-0 transition-opacity duration-500 ${
+                index === current ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            >
+              <img
+                src={slide.image}
+                alt={slide.name}
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#002c2b] via-[#002c2b]/35 to-transparent" />
+            </div>
+          ))}
+
+          <button
+            type="button"
+            onClick={prevSlide}
+            aria-label="Slide anterior"
+            className="absolute left-3 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-[#002c2b]/75 text-white backdrop-blur-sm transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+          >
+            <ChevronLeft size={24} />
+          </button>
+
+          <button
+            type="button"
+            onClick={nextSlide}
+            aria-label="Próximo slide"
+            className="absolute right-3 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-[#002c2b]/75 text-white backdrop-blur-sm transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+          >
+            <ChevronRight size={24} />
+          </button>
+
+          <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center justify-between gap-4 bg-[#002c2b]/80 p-5 backdrop-blur-sm md:flex-row md:px-8">
+            <div className="text-center md:text-left">
+              <span className="inline-block rounded-full bg-[#ffbc11]/20 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#ffbc11]">
+                Destaque • {active.category}
+              </span>
+              <h1 className="mt-1 text-2xl font-extrabold md:text-3xl">
+                {active.name}
+              </h1>
+              <p className="mt-1 hidden max-w-xl text-sm text-white/80 md:line-clamp-2 md:block">
+                {active.description}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <div className="text-right">
+                {active.originalPrice && (
+                  <p className="text-xs text-white/60 line-through">
+                    {formatPrice(active.originalPrice)}
+                  </p>
+                )}
+                <p className="text-2xl font-extrabold text-[#ffbc11]">
+                  {formatPrice(active.price)}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => addToCart(active)}
+                className="flex h-11 items-center gap-2 rounded-md bg-[#ffbc11] px-4 text-sm font-bold text-[#002c2b] transition hover:brightness-110"
+              >
+                <ShoppingCart size={17} />
+                Adicionar
+              </button>
+              <Link
+                href={`/produtos/${active.slug}`}
+                className="flex h-11 items-center rounded-md border border-white/30 bg-[#076461] px-4 text-sm font-bold text-white transition hover:border-[#ffbc11] hover:text-[#ffbc11]"
+              >
+                Ver detalhes
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-4 flex justify-center gap-2.5">
+          {slides.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              onClick={() => setCurrent(index)}
+              aria-label={`Ir para ${slide.name}`}
+              className={`h-2.5 rounded-full transition-all ${
+                index === current
+                  ? "w-8 bg-[#ffbc11]"
+                  : "w-2.5 bg-white/40 hover:bg-white/70"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
