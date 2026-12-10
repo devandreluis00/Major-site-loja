@@ -2,11 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { LogOut, Package, Plus, ShieldCheck, Trash2 } from "lucide-react";
-import toast from "react-hot-toast";
+import {
+  ArrowLeft,
+  BarChart3,
+  LogOut,
+  Package,
+  Plus,
+  ShieldCheck,
+} from "lucide-react";
 import { Header } from "@/app/components/layout/Header";
 import { Footer } from "@/app/components/layout/Footer";
-import { formatPrice, Product } from "@/lib/catalog";
+import { AdminCharts } from "@/app/components/admin/AdminCharts";
+import { formatPrice } from "@/lib/catalog";
 import { useStore } from "@/context/StoreContext";
 
 export default function ProfilePage() {
@@ -17,8 +24,8 @@ export default function ProfilePage() {
     categories,
     updateProfile,
     logout,
-    addProduct,
-    deleteProduct,
+    formatStorePrice,
+    t,
   } = useStore();
 
   const [form, setForm] = useState({
@@ -29,87 +36,39 @@ export default function ProfilePage() {
     birthDate: user.birthDate,
   });
 
-  // Admin quick-create state
-  const [prodName, setProdName] = useState("");
-  const [prodCategory, setProdCategory] = useState<Product["category"]>("Jogos");
-  const [prodPrice, setProdPrice] = useState("");
-  const [prodImage, setProdImage] = useState("/fortnite/02016.png");
-
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     updateProfile(form);
   };
 
-  const handleCreateProduct = (e: React.FormEvent) => {
-    e.preventDefault();
-    const numericPrice = parseFloat(prodPrice.replace(",", "."));
-    if (!prodName.trim() || isNaN(numericPrice) || numericPrice <= 0) {
-      toast.error("Informe um nome válido e um preço maior que zero.");
-      return;
-    }
-
-    const slug = prodName
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/(^-|-$)/g, "");
-
-    const newProduct: Product = {
-      id: `${slug}-${Date.now()}`,
-      slug: `${slug}-${Date.now().toString().slice(-4)}`,
-      name: prodName.trim(),
-      category: prodCategory,
-      price: numericPrice,
-      image: prodImage.trim() || "/fortnite/02016.png",
-      description: "Jogo digital com entrega imediata na plataforma Mejor.",
-      platform: "Steam Windows",
-      ageRating: {
-        label: "Classificação Indicativa: 12 ANOS",
-        age: "12",
-        color: "#eab308",
-        description: "Violência fantasiosa",
-      },
-      regions: "Brasil, América Latina.",
-      rating: 5,
-      technicalDetails: {
-        developer: "Studio Partner",
-        publisher: "MEJOR Publishing",
-        releaseDate: "2026",
-        genre: prodCategory,
-        languages: "Português (BR), Inglês",
-      },
-      systemRequirements: {
-        minimum: ["SO: Windows 10", "Memória: 8 GB RAM", "Armazenamento: 10 GB"],
-        recommended: ["SO: Windows 11", "Memória: 16 GB RAM", "Armazenamento: 10 GB SSD"],
-      },
-      reviews: [],
-    };
-
-    addProduct(newProduct);
-    setProdName("");
-    setProdCategory("Jogos");
-    setProdPrice("");
-    setProdImage("");
-  };
+  const totalRevenue = orders.reduce((acc, o) => acc + o.total, 0);
 
   return (
-    <main className="flex min-h-screen flex-col bg-[#002c2b] text-white">
+    <main className="flex min-h-screen flex-col bg-[#071615] text-white">
       <Header />
 
       <section className="mx-auto w-full max-w-[1220px] flex-1 px-4 py-10">
-        <div className="rounded-b-[40px] rounded-t-xl bg-gradient-to-r from-[#076461] to-[#ffbc11] px-8 py-8 shadow-xl">
+        <div className="mb-5">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-md bg-[#0f2927] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#eab308] hover:text-[#071615]"
+          >
+            <ArrowLeft size={16} /> {t.backHome}
+          </Link>
+        </div>
+
+        <div className="rounded-b-[40px] rounded-t-xl bg-gradient-to-r from-[#0f2927] to-[#eab308] px-8 py-8 shadow-xl">
           <div className="flex flex-col items-center gap-6 md:flex-row">
-            <div className="grid size-28 place-items-center rounded-full bg-[#002c2b] text-4xl font-extrabold text-[#ffbc11] shadow">
+            <div className="grid size-28 place-items-center rounded-full bg-[#071615] text-4xl font-extrabold text-[#eab308] shadow">
               {user.displayName.charAt(0).toUpperCase()}
             </div>
             <div className="flex-1 text-center md:text-left">
               <div className="flex flex-wrap items-center justify-center gap-2.5 md:justify-start">
                 <h1 className="text-3xl font-extrabold sm:text-4xl">
-                  Olá, {user.displayName}
+                  {t.profileTitle} {user.displayName}
                 </h1>
                 {user.isAdmin && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#002c2b] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#ffbc11]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#071615] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#eab308]">
                     <ShieldCheck size={14} /> Admin
                   </span>
                 )}
@@ -117,23 +76,23 @@ export default function ProfilePage() {
               <p className="mt-1 text-white/90">{user.email}</p>
             </div>
             <div className="flex flex-col items-center gap-2 md:items-end">
-              <span className="text-xs font-bold uppercase tracking-wider text-[#002c2b]">
-                Saldo na carteira
+              <span className="text-xs font-bold uppercase tracking-wider text-[#071615]">
+                {t.walletBalance}
               </span>
-              <div className="rounded-md bg-[#002c2b] px-4 py-2 text-xl font-extrabold text-[#ffbc11]">
-                {formatPrice(user.balance)}
+              <div className="rounded-md bg-[#071615] px-4 py-2 text-xl font-extrabold text-[#eab308]">
+                {formatStorePrice(user.balance)}
               </div>
               <Link
                 href="/carteira"
-                className="inline-flex items-center gap-1 rounded-md bg-[#002c2b] px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:bg-white hover:text-[#002c2b]"
+                className="inline-flex items-center gap-1 rounded-md bg-[#071615] px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:bg-white hover:text-[#071615]"
               >
-                <Plus size={14} /> Adicionar Saldo
+                <Plus size={14} /> {t.addBalance}
               </Link>
               {user.loggedIn && (
                 <button
                   type="button"
                   onClick={logout}
-                  className="mt-1 flex items-center gap-1.5 text-xs font-bold text-[#002c2b] hover:underline"
+                  className="mt-1 flex items-center gap-1.5 text-xs font-bold text-[#071615] hover:underline"
                 >
                   <LogOut size={14} /> Sair da conta
                 </button>
@@ -144,8 +103,8 @@ export default function ProfilePage() {
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <form onSubmit={handleSave} className="space-y-6">
-            <div className="rounded-xl bg-[#076461] p-6 shadow">
-              <h2 className="text-xl font-bold text-[#ffbc11]">
+            <div className="rounded-xl bg-[#0f2927] p-6 shadow">
+              <h2 className="text-xl font-bold text-[#eab308]">
                 Informações públicas
               </h2>
               <label className="mt-4 block text-sm font-semibold">
@@ -155,13 +114,13 @@ export default function ProfilePage() {
                   onChange={(e) =>
                     setForm({ ...form, displayName: e.target.value })
                   }
-                  className="mt-2 h-12 w-full rounded-md bg-white px-4 text-[#002c2b] outline-none"
+                  className="mt-2 h-12 w-full rounded-md bg-white px-4 text-[#071615] outline-none"
                 />
               </label>
             </div>
 
-            <div className="rounded-xl bg-[#076461] p-6 shadow">
-              <h2 className="text-xl font-bold text-[#ffbc11]">
+            <div className="rounded-xl bg-[#0f2927] p-6 shadow">
+              <h2 className="text-xl font-bold text-[#eab308]">
                 Informações pessoais
               </h2>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -171,7 +130,7 @@ export default function ProfilePage() {
                     type="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="mt-1.5 h-12 w-full rounded-md bg-white px-4 text-[#002c2b] outline-none"
+                    className="mt-1.5 h-12 w-full rounded-md bg-white px-4 text-[#071615] outline-none"
                   />
                 </label>
                 <label className="text-sm font-semibold">
@@ -181,7 +140,7 @@ export default function ProfilePage() {
                     onChange={(e) =>
                       setForm({ ...form, fullName: e.target.value })
                     }
-                    className="mt-1.5 h-12 w-full rounded-md bg-white px-4 text-[#002c2b] outline-none"
+                    className="mt-1.5 h-12 w-full rounded-md bg-white px-4 text-[#071615] outline-none"
                   />
                 </label>
                 <label className="text-sm font-semibold">
@@ -189,7 +148,7 @@ export default function ProfilePage() {
                   <input
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                    className="mt-1.5 h-12 w-full rounded-md bg-white px-4 text-[#002c2b] outline-none"
+                    className="mt-1.5 h-12 w-full rounded-md bg-white px-4 text-[#071615] outline-none"
                   />
                 </label>
                 <label className="text-sm font-semibold">
@@ -200,7 +159,7 @@ export default function ProfilePage() {
                     onChange={(e) =>
                       setForm({ ...form, birthDate: e.target.value })
                     }
-                    className="mt-1.5 h-12 w-full rounded-md bg-white px-4 text-[#002c2b] outline-none"
+                    className="mt-1.5 h-12 w-full rounded-md bg-white px-4 text-[#071615] outline-none"
                   />
                 </label>
               </div>
@@ -208,14 +167,14 @@ export default function ProfilePage() {
 
             <button
               type="submit"
-              className="h-12 rounded-md bg-[#ffbc11] px-8 font-extrabold text-[#002c2b] transition hover:brightness-110"
+              className="h-12 rounded-md bg-[#eab308] px-8 font-extrabold text-[#071615] transition hover:brightness-110"
             >
-              Salvar Alterações
+              {t.saveChanges}
             </button>
           </form>
 
-          <aside className="h-fit rounded-xl bg-[#076461] p-6 shadow">
-            <div className="flex items-center gap-2 text-xl font-bold text-[#ffbc11]">
+          <aside className="h-fit rounded-xl bg-[#0f2927] p-6 shadow">
+            <div className="flex items-center gap-2 text-xl font-bold text-[#eab308]">
               <Package size={22} />
               <h2>Meus Pedidos ({orders.length})</h2>
             </div>
@@ -225,112 +184,99 @@ export default function ProfilePage() {
             </p>
             <Link
               href="/pedidos"
-              className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-md bg-[#002c2b] text-sm font-bold text-[#ffbc11] transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+              className="mt-5 inline-flex h-11 w-full items-center justify-center rounded-md bg-[#071615] text-sm font-bold text-[#eab308] transition hover:bg-[#eab308] hover:text-[#071615]"
             >
               Abrir Meus Pedidos
             </Link>
           </aside>
         </div>
 
-        {/* Admin section — only visible when user.isAdmin is true */}
+        {/* Admin Dashboard Summary — only visible when user.isAdmin is true */}
         {user.isAdmin && (
-          <section className="mt-12 rounded-xl border border-[#ffbc11]/40 bg-[#076461] p-6 shadow-2xl">
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4">
+          <section className="mt-12 space-y-6 rounded-xl border border-[#eab308]/40 bg-[#0f2927] p-6 shadow-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4">
               <div className="flex items-center gap-2.5">
-                <ShieldCheck size={26} className="text-[#ffbc11]" />
+                <BarChart3 size={26} className="text-[#eab308]" />
                 <div>
-                  <h2 className="text-2xl font-extrabold text-[#ffbc11]">
-                    Área do Administrador
+                  <h2 className="text-2xl font-extrabold text-[#eab308]">
+                    Resumo da Loja (Admin)
                   </h2>
-                  <p className="text-xs text-white/75">
-                    Gerencie os jogos da vitrine diretamente pelo seu perfil.
+                  <p className="text-xs text-white/90">
+                    Indicadores em tempo real, gráficos de desempenho e últimos
+                    pedidos.
                   </p>
                 </div>
               </div>
               <Link
                 href="/admin"
-                className="rounded-md bg-[#002c2b] px-4 py-2 text-xs font-bold text-[#ffbc11] transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+                className="rounded-md bg-[#eab308] px-5 py-2.5 text-xs font-extrabold text-[#071615] transition hover:brightness-110"
               >
-                Abrir painel completo
+                Abrir Painel Administrativo Completo
               </Link>
             </div>
 
-            <div className="grid gap-6 lg:grid-cols-[340px_1fr]">
-              <form
-                onSubmit={handleCreateProduct}
-                className="space-y-3 rounded-lg bg-[#002c2b]/60 p-4"
-              >
-                <h3 className="font-bold text-white">Adicionar jogo rápido</h3>
-                <input
-                  placeholder="Nome do jogo"
-                  value={prodName}
-                  onChange={(e) => setProdName(e.target.value)}
-                  className="h-10 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
-                />
-                <div className="grid grid-cols-2 gap-2">
-                  <select
-                    value={prodCategory}
-                    onChange={(e) => setProdCategory(e.target.value)}
-                    className="h-10 w-full rounded-md bg-[#002c2b] px-2 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
-                  >
-                    {categories.map((cat) => (
-                      <option key={cat} value={cat}>
-                        {cat}
-                      </option>
-                    ))}
-                  </select>
-                  <input
-                    placeholder="Preço (ex: 59.90)"
-                    value={prodPrice}
-                    onChange={(e) => setProdPrice(e.target.value)}
-                    className="h-10 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
-                  />
-                </div>
-                <input
-                  placeholder="Imagem (ex: /fortnite/02016.png)"
-                  value={prodImage}
-                  onChange={(e) => setProdImage(e.target.value)}
-                  className="h-10 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
-                />
-                <button
-                  type="submit"
-                  className="flex h-10 w-full items-center justify-center gap-1.5 rounded-md bg-[#ffbc11] text-sm font-extrabold text-[#002c2b] transition hover:brightness-110"
-                >
-                  <Plus size={16} /> Cadastrar jogo
-                </button>
-              </form>
-
-              <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
-                {products.map((item) => (
-                  <div
-                    key={item.id}
-                    className="flex items-center gap-3 rounded-lg bg-[#002c2b] p-2.5"
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="h-10 w-14 rounded object-cover"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-bold">{item.name}</p>
-                      <p className="text-xs text-white/60">
-                        {item.category} •{" "}
-                        <span className="font-bold text-[#ffbc11]">
-                          {formatPrice(item.price)}
-                        </span>
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => deleteProduct(item.id)}
-                      aria-label={`Remover ${item.name}`}
-                      className="grid size-8 place-items-center rounded bg-white/10 text-white/80 transition hover:bg-red-600 hover:text-white"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
-                ))}
+            {/* KPIs */}
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="rounded-lg bg-[#071615] p-4">
+                <p className="text-[11px] uppercase text-white/85">Receita</p>
+                <p className="mt-1 text-xl font-extrabold text-[#4ade80]">
+                  {formatPrice(totalRevenue)}
+                </p>
               </div>
+              <div className="rounded-lg bg-[#071615] p-4">
+                <p className="text-[11px] uppercase text-white/85">Pedidos</p>
+                <p className="mt-1 text-xl font-extrabold text-[#eab308]">
+                  {orders.length}
+                </p>
+              </div>
+              <div className="rounded-lg bg-[#071615] p-4">
+                <p className="text-[11px] uppercase text-white/85">Produtos</p>
+                <p className="mt-1 text-xl font-extrabold text-white">
+                  {products.length}
+                </p>
+              </div>
+              <div className="rounded-lg bg-[#071615] p-4">
+                <p className="text-[11px] uppercase text-white/85">
+                  Categorias
+                </p>
+                <p className="mt-1 text-xl font-extrabold text-white">
+                  {categories.length}
+                </p>
+              </div>
+            </div>
+
+            {/* Charts */}
+            <AdminCharts products={products} orders={orders} compact />
+
+            {/* Últimos pedidos */}
+            <div className="rounded-xl bg-[#071615]/75 p-4">
+              <h3 className="mb-3 text-sm font-extrabold text-[#eab308]">
+                Últimos pedidos registrados
+              </h3>
+              {orders.length === 0 ? (
+                <p className="text-xs text-white/85">
+                  Nenhum pedido registrado ainda.
+                </p>
+              ) : (
+                <div className="space-y-2">
+                  {orders.slice(0, 4).map((o) => (
+                    <div
+                      key={o.id}
+                      className="flex items-center justify-between rounded-md bg-[#0f2927]/50 px-3.5 py-2.5 text-xs"
+                    >
+                      <div>
+                        <span className="font-bold text-[#eab308]">{o.id}</span>
+                        <span className="ml-2 text-white/90">
+                          {o.customerName || "Cliente"} • {o.date}
+                        </span>
+                      </div>
+                      <span className="font-extrabold text-[#4ade80]">
+                        {formatPrice(o.total)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </section>
         )}

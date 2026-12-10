@@ -58,10 +58,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col overflow-x-hidden bg-[#002c2b] text-white">
+      <body className="min-h-full flex flex-col overflow-x-hidden bg-[#071615] text-white">
         <a
           href="#conteudo-principal"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#ffbc11] focus:px-4 focus:py-2 focus:font-bold focus:text-[#002c2b]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#eab308] focus:px-4 focus:py-2 focus:font-bold focus:text-[#071615]"
         >
           Pular para o conteúdo principal
         </a>
@@ -76,7 +76,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             toastOptions={{
               duration: 2000,
               style: {
-                background: "#076461",
+                background: "#0f2927",
                 color: "#ffffff",
                 border: "1px solid rgba(255, 188, 17, 0.35)",
                 fontSize: "0.875rem",

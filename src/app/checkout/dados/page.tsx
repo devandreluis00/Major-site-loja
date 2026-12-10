@@ -146,46 +146,46 @@ export default function CheckoutBillingPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col bg-[#002c2b] text-white">
+    <main className="flex min-h-screen flex-col bg-[#071615] text-white">
       <Header />
 
       <section className="mx-auto w-full max-w-[820px] flex-1 px-4 py-10">
-        <div className="mb-6 flex items-center gap-2 text-xs font-bold text-white/60">
-          <Link href="/carrinho" className="hover:text-[#ffbc11]">
+        <div className="mb-6 flex items-center gap-2 text-xs font-bold text-white/80">
+          <Link href="/carrinho" className="hover:text-[#eab308]">
             1. Carrinho
           </Link>
           <span>→</span>
-          <span className="text-[#ffbc11]">2. Dados e Nota Fiscal</span>
+          <span className="text-[#eab308]">2. Dados e Nota Fiscal</span>
           <span>→</span>
           <span>3. Pagamento</span>
         </div>
 
         <Link
           href="/carrinho"
-          className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white/75 hover:text-[#ffbc11]"
+          className="mb-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90 hover:text-[#eab308]"
         >
           <ArrowLeft size={16} /> Voltar ao carrinho
         </Link>
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 rounded-2xl bg-[#076461] p-6 shadow-2xl sm:p-8"
+          className="space-y-5 rounded-2xl bg-[#0f2927] p-6 shadow-2xl sm:p-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
             <div className="flex items-center gap-2.5">
-              <FileText size={24} className="text-[#ffbc11]" />
+              <FileText size={24} className="text-[#eab308]" />
               <div>
                 <h1 className="text-2xl font-extrabold">
                   Dados para Nota Fiscal e Endereço
                 </h1>
-                <p className="text-xs text-white/75">
+                <p className="text-xs text-white/90">
                   {user.loggedIn
                     ? "Preenchido automaticamente com os dados do seu cadastro."
                     : "Informe seus dados para emissão da NF-e."}
                 </p>
               </div>
             </div>
-            <span className="text-xl font-extrabold text-[#ffbc11]">
+            <span className="text-xl font-extrabold text-[#eab308]">
               {formatPrice(step1?.total ?? cartTotal)}
             </span>
           </div>
@@ -195,7 +195,7 @@ export default function CheckoutBillingPage() {
               placeholder="Nome completo *"
               value={form.fullName}
               onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-              className="h-12 rounded-md bg-[#002c2b] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/50 focus:ring-[#ffbc11]"
+              className="h-12 rounded-md bg-[#071615] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/90 focus:ring-[#eab308]"
             />
             <input
               placeholder="CPF * (000.000.000-00)"
@@ -205,7 +205,7 @@ export default function CheckoutBillingPage() {
               onChange={(e) =>
                 setForm({ ...form, cpf: formatCPF(e.target.value) })
               }
-              className="h-12 rounded-md bg-[#002c2b] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/50 focus:ring-[#ffbc11]"
+              className="h-12 rounded-md bg-[#071615] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/90 focus:ring-[#eab308]"
             />
           </div>
 
@@ -218,7 +218,7 @@ export default function CheckoutBillingPage() {
               onChange={(e) =>
                 setForm({ ...form, phone: formatPhone(e.target.value) })
               }
-              className="h-12 rounded-md bg-[#002c2b] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/50 focus:ring-[#ffbc11]"
+              className="h-12 rounded-md bg-[#071615] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/90 focus:ring-[#eab308]"
             />
             <input
               placeholder="CEP * (00000-000)"
@@ -226,7 +226,7 @@ export default function CheckoutBillingPage() {
               maxLength={9}
               value={form.cep}
               onChange={(e) => handleCepChange(e.target.value)}
-              className="h-12 rounded-md bg-[#002c2b] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/50 focus:ring-[#ffbc11]"
+              className="h-12 rounded-md bg-[#071615] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/90 focus:ring-[#eab308]"
             />
           </div>
 
@@ -235,13 +235,13 @@ export default function CheckoutBillingPage() {
               placeholder="Rua / Logradouro *"
               value={form.street}
               onChange={(e) => setForm({ ...form, street: e.target.value })}
-              className="h-12 rounded-md bg-[#002c2b] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/50 focus:ring-[#ffbc11]"
+              className="h-12 rounded-md bg-[#071615] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/90 focus:ring-[#eab308]"
             />
             <input
               placeholder="Número *"
               value={form.number}
               onChange={(e) => setForm({ ...form, number: e.target.value })}
-              className="h-12 rounded-md bg-[#002c2b] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/50 focus:ring-[#ffbc11]"
+              className="h-12 rounded-md bg-[#071615] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/90 focus:ring-[#eab308]"
             />
           </div>
 
@@ -250,7 +250,7 @@ export default function CheckoutBillingPage() {
               placeholder="Complemento"
               value={form.complement}
               onChange={(e) => setForm({ ...form, complement: e.target.value })}
-              className="h-12 rounded-md bg-[#002c2b] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/50 focus:ring-[#ffbc11]"
+              className="h-12 rounded-md bg-[#071615] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/90 focus:ring-[#eab308]"
             />
             <input
               placeholder="Bairro"
@@ -258,13 +258,13 @@ export default function CheckoutBillingPage() {
               onChange={(e) =>
                 setForm({ ...form, neighborhood: e.target.value })
               }
-              className="h-12 rounded-md bg-[#002c2b] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/50 focus:ring-[#ffbc11]"
+              className="h-12 rounded-md bg-[#071615] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/90 focus:ring-[#eab308]"
             />
             <input
               placeholder="Cidade *"
               value={form.city}
               onChange={(e) => setForm({ ...form, city: e.target.value })}
-              className="h-12 rounded-md bg-[#002c2b] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/50 focus:ring-[#ffbc11]"
+              className="h-12 rounded-md bg-[#071615] px-4 text-sm outline-none ring-1 ring-white/10 placeholder:text-white/90 focus:ring-[#eab308]"
             />
             <input
               placeholder="UF"
@@ -273,19 +273,19 @@ export default function CheckoutBillingPage() {
               onChange={(e) =>
                 setForm({ ...form, state: e.target.value.toUpperCase() })
               }
-              className="h-12 rounded-md bg-[#002c2b] px-4 text-sm uppercase outline-none ring-1 ring-white/10 placeholder:text-white/50 focus:ring-[#ffbc11]"
+              className="h-12 rounded-md bg-[#071615] px-4 text-sm uppercase outline-none ring-1 ring-white/10 placeholder:text-white/90 focus:ring-[#eab308]"
             />
           </div>
 
-          <p className="flex items-center gap-1.5 text-xs text-white/70">
-            <MapPin size={13} className="text-[#ffbc11]" />
+          <p className="flex items-center gap-1.5 text-xs text-white/85">
+            <MapPin size={13} className="text-[#eab308]" />
             Ao digitar o CEP, rua, bairro, cidade e estado são preenchidos
             automaticamente.
           </p>
 
           <button
             type="submit"
-            className="flex h-14 w-full items-center justify-center gap-2 rounded-md bg-[#ffbc11] text-base font-extrabold text-[#002c2b] transition hover:brightness-110"
+            className="flex h-14 w-full items-center justify-center gap-2 rounded-md bg-[#eab308] text-base font-extrabold text-[#071615] transition hover:brightness-110"
           >
             Ir para Pagamento <ArrowRight size={18} />
           </button>

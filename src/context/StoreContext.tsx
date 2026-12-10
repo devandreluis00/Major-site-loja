@@ -9,6 +9,12 @@ import {
   INITIAL_PRODUCTS,
   Product,
 } from "@/lib/catalog";
+import {
+  formatConvertedPrice,
+  getTranslations,
+  isProductAvailableInRegion,
+  SiteTranslations,
+} from "@/lib/i18n";
 
 export interface CartItem {
   product: Product;
@@ -64,6 +70,7 @@ export interface BillingInfo {
 
 interface StoreContextType {
   products: Product[];
+  visibleProducts: Product[];
   categories: string[];
   gameCurrencies: GameCurrency[];
   cart: CartItem[];
@@ -73,6 +80,8 @@ interface StoreContextType {
   orders: OrderRecord[];
   preferences: UserPreferences;
   homeConfig: HomeConfig;
+  t: SiteTranslations;
+  formatStorePrice: (brlValue: number) => string;
   addToCart: (product: Product) => void;
   removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
@@ -114,7 +123,7 @@ const GUEST_USER: UserProfile = {
 
 const DEFAULT_PREFERENCES: UserPreferences = {
   region: "Brasil",
-  language: "Português BRA",
+  language: "Português (BR)",
   currency: "Real BRA (R$)",
 };
 
@@ -236,6 +245,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     (acc, item) => acc + item.product.price * item.quantity,
     0
   );
+
+  const visibleProducts = products.filter((p) =>
+    isProductAvailableInRegion(p.regions, preferences.region)
+  );
+  const t = getTranslations(preferences.language);
+  const formatStorePrice = (brlValue: number) =>
+    formatConvertedPrice(brlValue, preferences.currency);
 
   const addToCart = (product: Product) => {
     setCart((prev) => {
@@ -645,6 +661,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     <StoreContext.Provider
       value={{
         products,
+        visibleProducts,
         categories,
         gameCurrencies,
         cart,
@@ -654,6 +671,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         orders,
         preferences,
         homeConfig,
+        t,
+        formatStorePrice,
         addToCart,
         removeFromCart,
         updateQuantity,

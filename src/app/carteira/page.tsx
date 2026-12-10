@@ -47,28 +47,28 @@ export default function WalletPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col bg-[#002c2b] text-white">
+    <main className="flex min-h-screen flex-col bg-[#071615] text-white">
       <Header />
 
       <section className="mx-auto w-full max-w-[820px] flex-1 px-4 py-10">
         <Link
           href="/perfil"
-          className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white/75 transition hover:text-[#ffbc11]"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90 transition hover:text-[#eab308]"
         >
           <ArrowLeft size={16} /> Voltar ao perfil
         </Link>
 
-        <div className="rounded-2xl bg-gradient-to-r from-[#076461] to-[#0a837f] p-6 shadow-xl sm:p-8">
+        <div className="rounded-2xl bg-gradient-to-r from-[#0f2927] to-[#0d3b37] p-6 shadow-xl sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="grid size-14 place-items-center rounded-xl bg-[#002c2b] text-[#ffbc11] shadow">
+              <div className="grid size-14 place-items-center rounded-xl bg-[#071615] text-[#eab308] shadow">
                 <Wallet size={28} />
               </div>
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-white/75">
+                <p className="text-xs font-bold uppercase tracking-wider text-white/90">
                   Carteira MEJOR
                 </p>
-                <h1 className="text-3xl font-extrabold text-[#ffbc11]">
+                <h1 className="text-3xl font-extrabold text-[#eab308]">
                   {formatPrice(user.balance)}
                 </h1>
               </div>
@@ -76,7 +76,7 @@ export default function WalletPage() {
             {!user.loggedIn && (
               <Link
                 href="/login"
-                className="rounded-md bg-[#ffbc11] px-4 py-2 text-xs font-extrabold text-[#002c2b]"
+                className="rounded-md bg-[#eab308] px-4 py-2 text-xs font-extrabold text-[#071615]"
               >
                 Entrar para salvar no banco
               </Link>
@@ -86,13 +86,13 @@ export default function WalletPage() {
 
         <form
           onSubmit={handleDeposit}
-          className="mt-6 space-y-6 rounded-2xl bg-[#076461] p-6 shadow-xl sm:p-8"
+          className="mt-6 space-y-6 rounded-2xl bg-[#0f2927] p-6 shadow-xl sm:p-8"
         >
           <div>
-            <h2 className="text-xl font-bold text-[#ffbc11]">
+            <h2 className="text-xl font-bold text-[#eab308]">
               Adicionar saldo à carteira
             </h2>
-            <p className="mt-1 text-xs text-white/75">
+            <p className="mt-1 text-xs text-white/90">
               Escolha um valor rápido ou digite o valor que deseja adicionar.
             </p>
           </div>
@@ -110,8 +110,8 @@ export default function WalletPage() {
                   }}
                   className={`h-14 rounded-lg text-lg font-extrabold transition ${
                     isSelected
-                      ? "bg-[#ffbc11] text-[#002c2b] shadow-lg"
-                      : "bg-[#002c2b] text-white hover:bg-[#002c2b]/70"
+                      ? "bg-[#eab308] text-[#071615] shadow-lg"
+                      : "bg-[#071615] text-white hover:bg-[#071615]/70"
                   }`}
                 >
                   {formatPrice(val)}
@@ -130,17 +130,17 @@ export default function WalletPage() {
               placeholder="Ex: 75,00"
               value={customAmount}
               onChange={(e) => setCustomAmount(e.target.value)}
-              className="h-12 w-full rounded-md bg-[#002c2b] px-4 text-base text-white outline-none ring-1 ring-white/10 placeholder:text-white/50 focus:ring-[#ffbc11]"
+              className="h-12 w-full rounded-md bg-[#071615] px-4 text-base text-white outline-none ring-1 ring-white/10 placeholder:text-white/90 focus:ring-[#eab308]"
             />
           </div>
 
           {/* Área preparada para futuro gateway de pagamento */}
-          <div className="rounded-lg border border-dashed border-white/25 bg-[#002c2b]/50 p-4">
-            <div className="flex items-center gap-2 text-sm font-bold text-[#ffbc11]">
+          <div className="rounded-lg border border-dashed border-white/25 bg-[#071615]/50 p-4">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#eab308]">
               <CreditCard size={17} />
               Integração de pagamento (Preparado)
             </div>
-            <p className="mt-1 text-xs text-white/75">
+            <p className="mt-1 text-xs text-white/90">
               O saldo é creditado imediatamente para testes. Esta etapa já está
               pronta para conectar Pix ou Cartão via gateway (Mercado Pago /
               Stripe) quando desejar.
@@ -149,7 +149,7 @@ export default function WalletPage() {
 
           <button
             type="submit"
-            className="flex h-14 w-full items-center justify-center gap-2 rounded-md bg-[#ffbc11] text-base font-extrabold text-[#002c2b] transition hover:brightness-110"
+            className="flex h-14 w-full items-center justify-center gap-2 rounded-md bg-[#eab308] text-base font-extrabold text-[#071615] transition hover:brightness-110"
           >
             Continuar para Dados ({Number.isFinite(effectiveAmount) && effectiveAmount > 0
               ? formatPrice(effectiveAmount)

@@ -56,15 +56,15 @@ const METHODS = [
 
 export default function FormasDePagamentoPage() {
   return (
-    <main className="flex min-h-screen flex-col bg-[#002c2b] text-white">
+    <main className="flex min-h-screen flex-col bg-[#071615] text-white">
       <Header />
 
       <section className="mx-auto w-full max-w-[1040px] flex-1 px-4 py-12">
         <div className="mb-10 flex items-center gap-3">
-          <CreditCard size={36} className="text-[#ffbc11]" />
+          <CreditCard size={36} className="text-[#eab308]" />
           <div>
             <h1 className="text-3xl font-extrabold">Formas de Pagamento</h1>
-            <p className="text-sm text-white/75">
+            <p className="text-sm text-white/90">
               Escolha a opção mais prática e segura para garantir seus jogos digitais.
             </p>
           </div>
@@ -76,16 +76,16 @@ export default function FormasDePagamentoPage() {
             return (
               <article
                 key={method.title}
-                className="flex flex-col rounded-xl bg-[#076461] p-6 shadow-xl"
+                className="flex flex-col rounded-xl bg-[#0f2927] p-6 shadow-xl"
               >
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-3">
-                    <span className="grid size-10 place-items-center rounded-lg bg-[#002c2b] text-[#ffbc11]">
+                    <span className="grid size-10 place-items-center rounded-lg bg-[#071615] text-[#eab308]">
                       <Icon size={20} />
                     </span>
                     <h2 className="text-xl font-bold">{method.title}</h2>
                   </div>
-                  <span className="rounded-full bg-[#ffbc11]/15 px-3 py-1 text-xs font-bold text-[#ffbc11]">
+                  <span className="rounded-full bg-[#eab308]/15 px-3 py-1 text-xs font-bold text-[#eab308]">
                     {method.badge}
                   </span>
                 </div>
@@ -95,7 +95,7 @@ export default function FormasDePagamentoPage() {
                 <ul className="mt-4 space-y-2 border-t border-white/10 pt-4 text-xs text-white/80">
                   {method.details.map((detail) => (
                     <li key={detail} className="flex items-center gap-2">
-                      <span className="size-1.5 rounded-full bg-[#ffbc11]" />
+                      <span className="size-1.5 rounded-full bg-[#eab308]" />
                       {detail}
                     </li>
                   ))}
@@ -105,11 +105,11 @@ export default function FormasDePagamentoPage() {
           })}
         </div>
 
-        <div className="mt-8 rounded-xl bg-[#076461] p-6 shadow-xl sm:p-8">
+        <div className="mt-8 rounded-xl bg-[#0f2927] p-6 shadow-xl sm:p-8">
           <div className="flex items-start gap-3">
-            <ShieldCheck size={24} className="mt-0.5 shrink-0 text-[#ffbc11]" />
+            <ShieldCheck size={24} className="mt-0.5 shrink-0 text-[#eab308]" />
             <div>
-              <h2 className="text-lg font-bold text-[#ffbc11]">Segurança nas Transações</h2>
+              <h2 className="text-lg font-bold text-[#eab308]">Segurança nas Transações</h2>
               <p className="mt-2 text-sm leading-relaxed text-white/85">
                 Todos os pagamentos são processados em ambiente criptografado com certificado SSL/TLS
                 e padrões PCI-DSS. A MEJOR Games não armazena o código de segurança (CVV) do seu
@@ -118,7 +118,7 @@ export default function FormasDePagamentoPage() {
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link
                   href="/seguranca"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#ffbc11] hover:underline"
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#eab308] hover:underline"
                 >
                   <Lock size={15} />
                   Saiba mais sobre Segurança e Privacidade
@@ -126,7 +126,7 @@ export default function FormasDePagamentoPage() {
                 <span className="text-white/30">•</span>
                 <Link
                   href="/suporte"
-                  className="text-sm font-bold text-white/90 hover:text-[#ffbc11] hover:underline"
+                  className="text-sm font-bold text-white/90 hover:text-[#eab308] hover:underline"
                 >
                   Dúvidas sobre um pagamento? Fale com o suporte
                 </Link>

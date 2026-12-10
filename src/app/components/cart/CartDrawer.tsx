@@ -42,11 +42,11 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
       />
 
       {/* Drawer Panel */}
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#002c2b] text-white shadow-2xl">
+      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#071615] text-white shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-white/15 bg-[#076461] px-5 py-4">
+        <div className="flex items-center justify-between border-b border-white/15 bg-[#0f2927] px-5 py-4">
           <div className="flex items-center gap-2">
-            <ShoppingBag size={20} className="text-[#ffbc11]" />
+            <ShoppingBag size={20} className="text-[#eab308]" />
             <h2 className="text-lg font-extrabold">Seu Carrinho</h2>
           </div>
           <button
@@ -73,14 +73,14 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
         {/* Items list */}
         <div className="flex-1 space-y-3 overflow-y-auto p-5">
           {loading ? (
-            <p className="py-12 text-center text-sm text-white/60">
+            <p className="py-12 text-center text-sm text-white/80">
               Carregando carrinho...
             </p>
           ) : cart.items.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 text-center">
-              <ShoppingBag size={44} className="text-[#ffbc11]/70" />
+              <ShoppingBag size={44} className="text-[#eab308]/70" />
               <p className="mt-3 text-base font-bold">Carrinho vazio</p>
-              <p className="mt-1 text-xs text-white/70">
+              <p className="mt-1 text-xs text-white/85">
                 Adicione jogos ou moedas para começar.
               </p>
             </div>
@@ -88,7 +88,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
             cart.items.map((item) => (
               <div
                 key={item.id}
-                className={`flex gap-3 rounded-lg bg-[#076461] p-3 shadow ${
+                className={`flex gap-3 rounded-lg bg-[#0f2927] p-3 shadow ${
                   item.outOfStock ? "ring-2 ring-red-500" : ""
                 }`}
               >
@@ -104,7 +104,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                       type="button"
                       onClick={() => removeItem(item.id)}
                       aria-label={`Remover ${item.name}`}
-                      className="text-white/60 transition hover:text-red-400"
+                      className="text-white/80 transition hover:text-red-400"
                     >
                       <Trash2 size={15} />
                     </button>
@@ -114,7 +114,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                     <span
                       className={`rounded px-1.5 py-0.5 text-[10px] font-extrabold uppercase ${
                         item.type === "DIGITAL"
-                          ? "bg-[#002c2b] text-[#ffbc11]"
+                          ? "bg-[#071615] text-[#eab308]"
                           : "bg-blue-900 text-blue-200"
                       }`}
                     >
@@ -128,18 +128,18 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                   </div>
 
                   <div className="mt-2.5 flex items-center justify-between">
-                    <span className="text-sm font-extrabold text-[#ffbc11]">
+                    <span className="text-sm font-extrabold text-[#eab308]">
                       {formatCentsBRL(item.unitPriceCents)}
                     </span>
 
-                    <div className="flex items-center rounded bg-[#002c2b]">
+                    <div className="flex items-center rounded bg-[#071615]">
                       <button
                         type="button"
                         onClick={() =>
                           updateItemQuantity(item.id, item.quantity - 1)
                         }
                         aria-label="Diminuir"
-                        className="grid size-7 place-items-center hover:text-[#ffbc11]"
+                        className="grid size-7 place-items-center hover:text-[#eab308]"
                       >
                         <Minus size={13} />
                       </button>
@@ -152,7 +152,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                           updateItemQuantity(item.id, item.quantity + 1)
                         }
                         aria-label="Aumentar"
-                        className="grid size-7 place-items-center hover:text-[#ffbc11]"
+                        className="grid size-7 place-items-center hover:text-[#eab308]"
                       >
                         <Plus size={13} />
                       </button>
@@ -166,34 +166,34 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
 
         {/* Footer: Coupon + Totals + Checkout CTA */}
         {cart.items.length > 0 && (
-          <div className="border-t border-white/15 bg-[#076461] p-5">
+          <div className="border-t border-white/15 bg-[#0f2927] p-5">
             <form onSubmit={handleCouponSubmit} className="mb-4 flex gap-2">
-              <div className="flex h-10 flex-1 items-center rounded-md bg-[#002c2b] px-3 ring-1 ring-white/10 focus-within:ring-[#ffbc11]">
-                <Tag size={14} className="mr-2 text-[#ffbc11]" />
+              <div className="flex h-10 flex-1 items-center rounded-md bg-[#071615] px-3 ring-1 ring-white/10 focus-within:ring-[#eab308]">
+                <Tag size={14} className="mr-2 text-[#eab308]" />
                 <input
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value)}
                   placeholder="Cupom (MEJOR10, VIP20)"
-                  className="w-full bg-transparent text-xs uppercase outline-none placeholder:text-white/50"
+                  className="w-full bg-transparent text-xs uppercase outline-none placeholder:text-white/90"
                 />
               </div>
               <button
                 type="submit"
-                className="rounded-md bg-[#002c2b] px-3.5 text-xs font-bold text-[#ffbc11] transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+                className="rounded-md bg-[#071615] px-3.5 text-xs font-bold text-[#eab308] transition hover:bg-[#eab308] hover:text-[#071615]"
               >
                 Aplicar
               </button>
             </form>
 
             {cart.couponCode && (
-              <div className="mb-3 flex items-center justify-between rounded bg-[#002c2b]/60 px-3 py-1.5 text-xs">
+              <div className="mb-3 flex items-center justify-between rounded bg-[#071615]/60 px-3 py-1.5 text-xs">
                 <span className="font-semibold text-[#4ade80]">
                   Cupom {cart.couponCode} (-{cart.discountPercent}%)
                 </span>
                 <button
                   type="button"
                   onClick={() => applyCoupon(null)}
-                  className="text-white/70 hover:text-red-400"
+                  className="text-white/85 hover:text-red-400"
                 >
                   Remover
                 </button>
@@ -217,7 +217,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               </div>
               <div className="flex justify-between border-t border-white/15 pt-2 text-base font-extrabold">
                 <span>Total</span>
-                <span className="text-[#ffbc11]">
+                <span className="text-[#eab308]">
                   {formatCentsBRL(cart.total_cents)}
                 </span>
               </div>
@@ -227,7 +227,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               <button
                 type="button"
                 disabled
-                className="mt-4 h-12 w-full cursor-not-allowed rounded-md bg-white/20 text-sm font-extrabold text-white/60"
+                className="mt-4 h-12 w-full cursor-not-allowed rounded-md bg-white/20 text-sm font-extrabold text-white/80"
               >
                 Ajuste os itens indisponíveis
               </button>
@@ -235,7 +235,7 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
               <Link
                 href="/carrinho"
                 onClick={onClose}
-                className="mt-4 flex h-12 w-full items-center justify-center rounded-md bg-[#ffbc11] text-sm font-extrabold text-[#002c2b] transition hover:brightness-110"
+                className="mt-4 flex h-12 w-full items-center justify-center rounded-md bg-[#eab308] text-sm font-extrabold text-[#071615] transition hover:brightness-110"
               >
                 Ir para o Checkout
               </Link>

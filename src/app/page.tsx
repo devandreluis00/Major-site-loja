@@ -12,12 +12,27 @@ import { formatPrice } from "@/lib/catalog";
 import { useStore } from "@/context/StoreContext";
 
 const SECTION_BTN_CLASS =
-  "inline-flex items-center gap-1.5 rounded-full border border-[#ffbc11]/45 bg-[#076461] px-4 py-1.5 text-xs font-bold text-[#ffbc11] shadow-sm transition hover:bg-[#ffbc11] hover:text-[#002c2b]";
+  "inline-flex items-center gap-1.5 rounded-full border border-[#eab308]/45 bg-[#0f2927] px-4 py-1.5 text-xs font-bold text-[#eab308] shadow-sm transition hover:bg-[#eab308] hover:text-[#071615]";
 
 export default function Home() {
   const [query, setQuery] = useState("");
   const [recentIds, setRecentIds] = useState<string[]>([]);
-  const { products, categories, gameCurrencies, homeConfig } = useStore();
+  const {
+    visibleProducts: products,
+    categories,
+    gameCurrencies,
+    homeConfig,
+    preferences,
+    formatStorePrice,
+    t,
+  } = useStore();
+
+  const isPt = preferences.language.startsWith("Português");
+  const titleRecent = isPt ? homeConfig.recentTitle : t.continueShopping;
+  const titleForYou = isPt ? homeConfig.forYouTitle : t.forYou;
+  const titleDeals = isPt ? homeConfig.dealsTitle : t.deals;
+  const titleTopPicks = isPt ? homeConfig.topPicksTitle : t.topPicks;
+  const titleCurrencies = isPt ? homeConfig.currenciesTitle : t.onlineCurrencies;
 
   useEffect(() => {
     try {
@@ -83,58 +98,57 @@ export default function Home() {
   }, [products, query]);
 
   return (
-    <main className="flex min-h-screen w-full flex-col overflow-x-clip bg-[#002c2b] text-white">
+    <main className="flex min-h-screen w-full flex-col overflow-x-clip bg-[#071615] text-white">
       <Header searchQuery={query} onSearchChange={setQuery} />
 
       {/* Larger Amazon-style Sub-Navigation Bar above Hero Carousel */}
       <nav
         aria-label="Navegação rápida de produtos"
-        className="w-full border-b border-white/15 bg-[#055a56] text-sm font-semibold text-white/95 shadow-sm"
+        className="w-full border-b border-white/15 bg-[#0b211f] text-sm font-semibold text-white/95 shadow-sm"
       >
         <div className="mx-auto flex max-w-[1920px] items-center gap-1.5 overflow-x-auto px-3 py-3 sm:gap-2.5 xl:px-10">
           <Link
             href="/produtos"
-            className="shrink-0 rounded-md bg-[#002c2b]/60 px-3.5 py-2 font-bold text-[#ffbc11] transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+            className="shrink-0 rounded-md bg-[#071615]/60 px-3.5 py-2 font-bold text-[#eab308] transition hover:bg-[#eab308] hover:text-[#071615]"
           >
-            Todos os Produtos
+            {t.allProducts}
           </Link>
           <Link
             href="/para-voce"
-            className="flex shrink-0 items-center gap-1.5 rounded-md px-3 py-2 transition hover:bg-[#002c2b]/50 hover:text-[#ffbc11]"
+            className="flex shrink-0 items-center gap-1.5 rounded-md px-3 py-2 transition hover:bg-[#071615]/50 hover:text-[#eab308]"
           >
-            <Heart size={15} className="text-[#ffbc11]" /> {homeConfig.forYouTitle}
+            <Heart size={15} className="text-[#eab308]" /> {titleForYou}
           </Link>
           <Link
             href="/ofertas"
-            className="flex shrink-0 items-center gap-1.5 rounded-md px-3 py-2 transition hover:bg-[#002c2b]/50 hover:text-[#ffbc11]"
+            className="flex shrink-0 items-center gap-1.5 rounded-md px-3 py-2 transition hover:bg-[#071615]/50 hover:text-[#eab308]"
           >
-            <Tag size={15} className="text-[#ffbc11]" /> {homeConfig.dealsTitle}
+            <Tag size={15} className="text-[#eab308]" /> {titleDeals}
           </Link>
           <Link
             href="/principais"
-            className="flex shrink-0 items-center gap-1.5 rounded-md px-3 py-2 transition hover:bg-[#002c2b]/50 hover:text-[#ffbc11]"
+            className="flex shrink-0 items-center gap-1.5 rounded-md px-3 py-2 transition hover:bg-[#071615]/50 hover:text-[#eab308]"
           >
-            <Flame size={15} className="text-[#ffbc11]" />{" "}
-            {homeConfig.topPicksTitle}
+            <Flame size={15} className="text-[#eab308]" /> {titleTopPicks}
           </Link>
           <Link
             href="/moedas"
-            className="shrink-0 rounded-md px-3 py-2 transition hover:bg-[#002c2b]/50 hover:text-[#ffbc11]"
+            className="shrink-0 rounded-md px-3 py-2 transition hover:bg-[#071615]/50 hover:text-[#eab308]"
           >
-            Moedas & Gift Cards
+            {t.coinsAndGifts}
           </Link>
           {categories.map((cat) => (
             <Link
               key={cat}
               href={`/produtos?categoria=${encodeURIComponent(cat)}`}
-              className="shrink-0 rounded-md px-3 py-2 transition hover:bg-[#002c2b]/50 hover:text-[#ffbc11]"
+              className="shrink-0 rounded-md px-3 py-2 transition hover:bg-[#071615]/50 hover:text-[#eab308]"
             >
               {cat}
             </Link>
           ))}
           <Link
             href="/suporte"
-            className="shrink-0 rounded-md px-3 py-2 transition hover:bg-[#002c2b]/50 hover:text-[#ffbc11]"
+            className="shrink-0 rounded-md px-3 py-2 transition hover:bg-[#071615]/50 hover:text-[#eab308]"
           >
             Suporte
           </Link>
@@ -159,7 +173,7 @@ export default function Home() {
               </button>
             </div>
             {filteredProducts.length === 0 ? (
-              <div className="rounded-lg bg-[#076461] p-10 text-center text-white/80">
+              <div className="rounded-lg bg-[#0f2927] p-10 text-center text-white/80">
                 Nenhum jogo encontrado para sua busca.
               </div>
             ) : (
@@ -177,8 +191,8 @@ export default function Home() {
               <div className="mb-10">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <h2 className="flex items-center gap-2 text-xl font-extrabold sm:text-2xl">
-                    <History size={22} className="text-[#ffbc11]" />
-                    {homeConfig.recentTitle}
+                    <History size={22} className="text-[#eab308]" />
+                    {titleRecent}
                   </h2>
                   <Link href="/produtos" className={SECTION_BTN_CLASS}>
                     Ver catálogo <ArrowRight size={13} />
@@ -197,8 +211,8 @@ export default function Home() {
               <div id="escolhas-para-voce" className="mb-10 scroll-mt-24">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <h2 className="flex items-center gap-2 text-xl font-extrabold sm:text-2xl">
-                    <Heart size={22} className="text-[#ffbc11]" />
-                    {homeConfig.forYouTitle}
+                    <Heart size={22} className="text-[#eab308]" />
+                    {titleForYou}
                   </h2>
                   <Link href="/para-voce" className={SECTION_BTN_CLASS}>
                     Explorar recomendações <ArrowRight size={13} />
@@ -217,8 +231,8 @@ export default function Home() {
               <div id="ofertas" className="mb-10 scroll-mt-24">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <h2 className="flex items-center gap-2 text-xl font-extrabold sm:text-2xl">
-                    <Tag size={22} className="text-[#ffbc11]" />
-                    {homeConfig.dealsTitle}
+                    <Tag size={22} className="text-[#eab308]" />
+                    {titleDeals}
                   </h2>
                   <Link href="/ofertas" className={SECTION_BTN_CLASS}>
                     Ver todas as ofertas <ArrowRight size={13} />
@@ -237,8 +251,8 @@ export default function Home() {
               <div id="mais-vendidos" className="mb-10 scroll-mt-24">
                 <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                   <h2 className="flex items-center gap-2 text-xl font-extrabold sm:text-2xl">
-                    <Sparkles size={22} className="text-[#ffbc11]" />
-                    {homeConfig.topPicksTitle}
+                    <Sparkles size={22} className="text-[#eab308]" />
+                    {titleTopPicks}
                   </h2>
                   <Link href="/principais" className={SECTION_BTN_CLASS}>
                     Explorar tudo <ArrowRight size={13} />
@@ -284,10 +298,10 @@ export default function Home() {
         <section className="mb-8">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xl font-extrabold sm:text-2xl">
-              {homeConfig.currenciesTitle}
+              {titleCurrencies}
             </h2>
             <Link href="/moedas" className={SECTION_BTN_CLASS}>
-              Ver moedas <ArrowRight size={13} />
+              {t.viewCoins} <ArrowRight size={13} />
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
@@ -298,7 +312,7 @@ export default function Home() {
               > = {
                 fortnite: {
                   gradient: "from-[#1e3a8a] via-[#1d4ed8] to-[#0284c7]",
-                  badgeBg: "bg-[#38bdf8] text-[#002c2b]",
+                  badgeBg: "bg-[#38bdf8] text-[#071615]",
                   symbol: "V",
                 },
                 roblox: {
@@ -313,7 +327,7 @@ export default function Home() {
                 },
                 lol: {
                   gradient: "from-[#064e3b] via-[#0f766e] to-[#ca8a04]",
-                  badgeBg: "bg-[#ffbc11] text-[#002c2b]",
+                  badgeBg: "bg-[#eab308] text-[#071615]",
                   symbol: "RP",
                 },
                 "free-fire": {
@@ -322,14 +336,14 @@ export default function Home() {
                   symbol: "💎",
                 },
                 overwatch: {
-                  gradient: "from-[#9a3412] via-[#f97316] to-[#facc15]",
+                  gradient: "from-[#9a3412] via-[#f97316] to-[#eab308]",
                   badgeBg: "bg-white text-[#ea580c]",
                   symbol: "OW",
                 },
               };
               const st = styles[item.slug] ?? {
-                gradient: "from-[#076461] to-[#0a837f]",
-                badgeBg: "bg-[#ffbc11] text-[#002c2b]",
+                gradient: "from-[#0f2927] to-[#0d3b37]",
+                badgeBg: "bg-[#eab308] text-[#071615]",
                 symbol: "★",
               };
               const minPrice =
@@ -341,7 +355,7 @@ export default function Home() {
                 <Link
                   key={item.slug}
                   href={`/moedas/${item.slug}`}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/15 bg-[#076461] shadow-lg transition duration-300 hover:-translate-y-1 hover:border-[#ffbc11] hover:shadow-2xl"
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-white/15 bg-[#0f2927] shadow-lg transition duration-300 hover:-translate-y-1 hover:border-[#eab308] hover:shadow-2xl"
                 >
                   <div
                     className={`relative h-24 w-full bg-gradient-to-br ${st.gradient} p-3`}
@@ -351,7 +365,7 @@ export default function Home() {
                       alt={item.gameName}
                       className="absolute inset-0 h-full w-full object-cover opacity-85 transition duration-300 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#002c2b]/85 via-black/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#071615]/85 via-black/20 to-transparent" />
                     <div className="relative flex items-start justify-between">
                       <span
                         className={`grid size-9 place-items-center rounded-lg text-xs font-black shadow-md ${st.badgeBg}`}
@@ -364,18 +378,18 @@ export default function Home() {
                     </div>
                   </div>
 
-                  <div className="bg-[#002c2b]/90 p-3">
-                    <p className="truncate text-sm font-extrabold text-white group-hover:text-[#ffbc11]">
+                  <div className="bg-[#071615]/90 p-3">
+                    <p className="truncate text-sm font-extrabold text-white group-hover:text-[#eab308]">
                       {item.gameName}
                     </p>
-                    <p className="truncate text-xs font-semibold text-[#ffbc11]/90">
+                    <p className="truncate text-xs font-semibold text-[#eab308]/90">
                       {item.currencyName}
                     </p>
                     {minPrice !== null && (
-                      <p className="mt-1.5 text-[11px] text-white/70">
-                        A partir de{" "}
+                      <p className="mt-1.5 text-[11px] text-white/85">
+                        {t.startingAt}{" "}
                         <strong className="text-white">
-                          {formatPrice(minPrice)}
+                          {formatStorePrice(minPrice)}
                         </strong>
                       </p>
                     )}

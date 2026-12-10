@@ -108,10 +108,10 @@ export function AccessibilityWidget() {
       {open && (
         <aside
           aria-label="Opções de acessibilidade"
-          className="mt-2.5 max-h-[65vh] w-72 overflow-y-auto rounded-2xl border border-[#ffbc11]/50 bg-[#002c2b] p-4 text-white shadow-2xl"
+          className="mt-2.5 max-h-[65vh] w-72 overflow-y-auto rounded-2xl border border-[#eab308]/50 bg-[#071615] p-4 text-white shadow-2xl"
         >
           <div className="mb-3 flex items-center justify-between border-b border-white/15 pb-2.5">
-            <div className="flex items-center gap-2 font-extrabold text-[#ffbc11]">
+            <div className="flex items-center gap-2 font-extrabold text-[#eab308]">
               <Accessibility size={18} />
               <span>Acessibilidade</span>
             </div>
@@ -119,7 +119,7 @@ export function AccessibilityWidget() {
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Fechar painel de acessibilidade"
-              className="rounded p-1 text-white/70 hover:bg-white/10 hover:text-white"
+              className="rounded p-1 text-white/85 hover:bg-white/10 hover:text-white"
             >
               <X size={16} />
             </button>
@@ -135,21 +135,21 @@ export function AccessibilityWidget() {
                 <button
                   type="button"
                   onClick={() => changeFont(-10)}
-                  className="rounded-md bg-[#076461] py-2 font-extrabold hover:bg-[#ffbc11] hover:text-[#002c2b]"
+                  className="rounded-md bg-[#0f2927] py-2 font-extrabold hover:bg-[#eab308] hover:text-[#071615]"
                 >
                   A-
                 </button>
                 <button
                   type="button"
                   onClick={() => setPrefs((p) => ({ ...p, fontScale: 100 }))}
-                  className="rounded-md bg-[#076461] py-2 font-extrabold hover:bg-[#ffbc11] hover:text-[#002c2b]"
+                  className="rounded-md bg-[#0f2927] py-2 font-extrabold hover:bg-[#eab308] hover:text-[#071615]"
                 >
                   100%
                 </button>
                 <button
                   type="button"
                   onClick={() => changeFont(10)}
-                  className="rounded-md bg-[#076461] py-2 font-extrabold hover:bg-[#ffbc11] hover:text-[#002c2b]"
+                  className="rounded-md bg-[#0f2927] py-2 font-extrabold hover:bg-[#eab308] hover:text-[#071615]"
                 >
                   A+
                 </button>
@@ -171,8 +171,8 @@ export function AccessibilityWidget() {
                 onClick={() => setPrefs((p) => ({ ...p, [key]: !p[key] }))}
                 className={`flex w-full items-center justify-between rounded-md px-3 py-2.5 font-bold transition ${
                   prefs[key]
-                    ? "bg-[#ffbc11] text-[#002c2b]"
-                    : "bg-[#076461] text-white hover:bg-[#0a837f]"
+                    ? "bg-[#eab308] text-[#071615]"
+                    : "bg-[#0f2927] text-white hover:bg-[#0d3b37]"
                 }`}
               >
                 <span>{label}</span>
@@ -186,8 +186,8 @@ export function AccessibilityWidget() {
               onClick={toggleSpeech}
               className={`flex w-full items-center justify-between rounded-md px-3 py-2.5 font-bold transition ${
                 speaking
-                  ? "bg-[#4ade80] text-[#002c2b]"
-                  : "bg-[#076461] text-white hover:bg-[#0a837f]"
+                  ? "bg-[#4ade80] text-[#071615]"
+                  : "bg-[#0f2927] text-white hover:bg-[#0d3b37]"
               }`}
             >
               <span className="flex items-center gap-1.5">
@@ -206,7 +206,7 @@ export function AccessibilityWidget() {
                 setSpeaking(false);
                 setPrefs(DEFAULT_PREFS);
               }}
-              className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-md border border-white/20 py-2 font-bold text-white/80 transition hover:border-[#ffbc11] hover:text-[#ffbc11]"
+              className="mt-1 flex w-full items-center justify-center gap-1.5 rounded-md border border-white/20 py-2 font-bold text-white/80 transition hover:border-[#eab308] hover:text-[#eab308]"
             >
               <RotateCcw size={13} /> Restaurar padrão
             </button>

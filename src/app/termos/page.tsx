@@ -43,15 +43,15 @@ const SECTIONS = [
 
 export default function TermosPage() {
   return (
-    <main className="flex min-h-screen flex-col bg-[#002c2b] text-white">
+    <main className="flex min-h-screen flex-col bg-[#071615] text-white">
       <Header />
 
       <section className="mx-auto w-full max-w-[960px] flex-1 px-4 py-12">
         <div className="mb-8 flex items-center gap-3">
-          <FileText size={36} className="text-[#ffbc11]" />
+          <FileText size={36} className="text-[#eab308]" />
           <div>
             <h1 className="text-3xl font-extrabold">Termos de Uso</h1>
-            <p className="text-sm text-white/75">
+            <p className="text-sm text-white/90">
               Última atualização: Janeiro de 2026 • MEJOR Games
             </p>
           </div>
@@ -59,27 +59,27 @@ export default function TermosPage() {
 
         <div className="space-y-5">
           {SECTIONS.map((section) => (
-            <article key={section.title} className="rounded-xl bg-[#076461] p-6 shadow-xl">
-              <h2 className="text-lg font-bold text-[#ffbc11]">{section.title}</h2>
+            <article key={section.title} className="rounded-xl bg-[#0f2927] p-6 shadow-xl">
+              <h2 className="text-lg font-bold text-[#eab308]">{section.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-white/90">{section.content}</p>
             </article>
           ))}
         </div>
 
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#076461] p-6">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-[#0f2927] p-6">
           <p className="text-sm text-white/85">
             Precisa de esclarecimentos sobre alguma cláusula?
           </p>
           <div className="flex gap-3">
             <Link
               href="/seguranca"
-              className="rounded-md border border-white/25 px-4 py-2 text-sm font-bold text-white transition hover:border-[#ffbc11] hover:text-[#ffbc11]"
+              className="rounded-md border border-white/25 px-4 py-2 text-sm font-bold text-white transition hover:border-[#eab308] hover:text-[#eab308]"
             >
               Segurança e Privacidade
             </Link>
             <Link
               href="/suporte"
-              className="rounded-md bg-[#ffbc11] px-4 py-2 text-sm font-extrabold text-[#002c2b] transition hover:brightness-110"
+              className="rounded-md bg-[#eab308] px-4 py-2 text-sm font-extrabold text-[#071615] transition hover:brightness-110"
             >
               Central de Suporte
             </Link>

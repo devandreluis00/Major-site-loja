@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #002c2b;
+  --background: #071615;
   --foreground: #ffffff;
 }
 
@@ -32,13 +32,15 @@ input {
   font: inherit;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 *:focus-visible {
-  outline: 2px solid #ffbc11;
+  outline: 2px solid #eab308;
   outline-offset: 2px;
 }
 
@@ -56,7 +58,7 @@ html.a11y-high-contrast.a11y-grayscale {
 
 html.a11y-highlight-links a {
   text-decoration: underline !important;
-  text-decoration-color: #ffbc11 !important;
+  text-decoration-color: #eab308 !important;
   text-underline-offset: 3px;
 }
 

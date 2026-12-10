@@ -81,14 +81,14 @@ export function DatePicker({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={`flex h-14 w-full items-center justify-between rounded-md bg-[#002c2b] px-4 text-left outline-none ring-1 transition ${
-          open ? "ring-[#ffbc11]" : "ring-white/10 hover:ring-[#ffbc11]/60"
+        className={`flex h-14 w-full items-center justify-between rounded-md bg-[#071615] px-4 text-left outline-none ring-1 transition ${
+          open ? "ring-[#eab308]" : "ring-white/10 hover:ring-[#eab308]/60"
         }`}
       >
-        <span className={formattedDisplay ? "text-white" : "text-white/60"}>
+        <span className={formattedDisplay ? "text-white" : "text-white/80"}>
           {formattedDisplay || placeholder}
         </span>
-        <Calendar size={18} className="text-[#ffbc11]" />
+        <Calendar size={18} className="text-[#eab308]" />
       </button>
 
       {open && (
@@ -97,13 +97,13 @@ export function DatePicker({
             className="fixed inset-0 z-40"
             onClick={() => setOpen(false)}
           />
-          <div className="absolute left-0 top-16 z-50 w-72 rounded-xl border border-[#ffbc11]/50 bg-[#002c2b] p-4 text-white shadow-2xl">
+          <div className="absolute left-0 top-16 z-50 w-72 rounded-xl border border-[#eab308]/50 bg-[#071615] p-4 text-white shadow-2xl">
             {/* Header with Month & Year selects */}
             <div className="mb-3 flex items-center justify-between gap-1.5">
               <button
                 type="button"
                 onClick={prevMonth}
-                className="grid size-8 place-items-center rounded-md bg-[#076461] text-white transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+                className="grid size-8 place-items-center rounded-md bg-[#0f2927] text-white transition hover:bg-[#eab308] hover:text-[#071615]"
                 aria-label="Mês anterior"
               >
                 <ChevronLeft size={16} />
@@ -113,7 +113,7 @@ export function DatePicker({
                 <select
                   value={viewMonth}
                   onChange={(e) => setViewMonth(Number(e.target.value))}
-                  className="h-8 flex-1 rounded-md bg-[#076461] px-2 text-xs font-bold text-white outline-none focus:ring-1 focus:ring-[#ffbc11]"
+                  className="h-8 flex-1 rounded-md bg-[#0f2927] px-2 text-xs font-bold text-white outline-none focus:ring-1 focus:ring-[#eab308]"
                 >
                   {MONTHS.map((m, idx) => (
                     <option key={m} value={idx}>
@@ -125,7 +125,7 @@ export function DatePicker({
                 <select
                   value={viewYear}
                   onChange={(e) => setViewYear(Number(e.target.value))}
-                  className="h-8 w-20 rounded-md bg-[#076461] px-2 text-xs font-bold text-white outline-none focus:ring-1 focus:ring-[#ffbc11]"
+                  className="h-8 w-20 rounded-md bg-[#0f2927] px-2 text-xs font-bold text-white outline-none focus:ring-1 focus:ring-[#eab308]"
                 >
                   {years.map((y) => (
                     <option key={y} value={y}>
@@ -138,7 +138,7 @@ export function DatePicker({
               <button
                 type="button"
                 onClick={nextMonth}
-                className="grid size-8 place-items-center rounded-md bg-[#076461] text-white transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+                className="grid size-8 place-items-center rounded-md bg-[#0f2927] text-white transition hover:bg-[#eab308] hover:text-[#071615]"
                 aria-label="Próximo mês"
               >
                 <ChevronRight size={16} />
@@ -146,7 +146,7 @@ export function DatePicker({
             </div>
 
             {/* Weekday labels */}
-            <div className="mb-1.5 grid grid-cols-7 text-center text-[11px] font-bold text-[#ffbc11]">
+            <div className="mb-1.5 grid grid-cols-7 text-center text-[11px] font-bold text-[#eab308]">
               {WEEKDAYS.map((day, idx) => (
                 <span key={idx}>{day}</span>
               ))}
@@ -171,8 +171,8 @@ export function DatePicker({
                       onClick={() => handleSelectDay(day)}
                       className={`grid size-8 place-items-center rounded-md font-semibold transition ${
                         isSelected
-                          ? "bg-[#ffbc11] font-extrabold text-[#002c2b]"
-                          : "hover:bg-[#076461]"
+                          ? "bg-[#eab308] font-extrabold text-[#071615]"
+                          : "hover:bg-[#0f2927]"
                       }`}
                     >
                       {day}
@@ -190,14 +190,14 @@ export function DatePicker({
                   onChange("");
                   setOpen(false);
                 }}
-                className="font-semibold text-white/70 hover:text-red-400"
+                className="font-semibold text-white/85 hover:text-red-400"
               >
                 Limpar
               </button>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="font-bold text-[#ffbc11] hover:underline"
+                className="font-bold text-[#eab308] hover:underline"
               >
                 Fechar
               </button>

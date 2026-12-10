@@ -57,7 +57,7 @@ function getPlatformColor(name: string) {
   if (lower.includes("epic")) return "bg-[#2a2a2a] text-white";
   if (lower.includes("nintendo") || lower.includes("switch"))
     return "bg-[#e60012] text-white";
-  return "bg-white text-[#002c2b]";
+  return "bg-white text-[#071615]";
 }
 
 export function PlatformBadges({ platform }: { platform: string }) {
@@ -71,7 +71,7 @@ export function PlatformBadges({ platform }: { platform: string }) {
       {list.map((plat) => (
         <div
           key={plat}
-          className="flex items-center gap-2.5 rounded-md border border-white/30 bg-gradient-to-r from-[#076461] via-[#2b7454] to-[#b59c2e] px-3.5 py-2 shadow"
+          className="flex items-center gap-2.5 rounded-md border border-white/30 bg-gradient-to-r from-[#0f2927] via-[#2b7454] to-[#b59c2e] px-3.5 py-2 shadow"
         >
           <span
             className={`grid size-8 place-items-center rounded-full shadow ${getPlatformColor(

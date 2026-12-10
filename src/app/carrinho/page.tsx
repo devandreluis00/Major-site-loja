@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
+  ArrowLeft,
   ArrowRight,
   Minus,
   Plus,
@@ -30,7 +31,8 @@ function formatCEP(value: string) {
 
 export default function CartPage() {
   const router = useRouter();
-  const { cart, cartTotal, removeFromCart, updateQuantity } = useStore();
+  const { cart, cartTotal, removeFromCart, updateQuantity, formatStorePrice, t } =
+    useStore();
 
   const [couponInput, setCouponInput] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState<{
@@ -144,13 +146,22 @@ export default function CartPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col bg-[#002c2b] text-white">
+    <main className="flex min-h-screen flex-col bg-[#071615] text-white">
       <Header />
 
       <section className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-10">
+        <div className="mb-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-md bg-[#0f2927] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#eab308] hover:text-[#071615]"
+          >
+            <ArrowLeft size={16} /> {t.backHome}
+          </Link>
+        </div>
+
         {/* Stepper */}
-        <div className="mb-6 flex items-center gap-2 text-xs font-bold text-white/60">
-          <span className="text-[#ffbc11]">1. Carrinho</span>
+        <div className="mb-6 flex items-center gap-2 text-xs font-bold text-white/80">
+          <span className="text-[#eab308]">1. Carrinho</span>
           <span>→</span>
           <span>2. Dados e Nota Fiscal</span>
           <span>→</span>
@@ -162,22 +173,22 @@ export default function CartPage() {
         </h1>
 
         {cart.length === 0 ? (
-          <div className="flex flex-col items-center justify-center rounded-xl bg-[#076461] px-6 py-16 text-center">
-            <ShoppingBag size={52} className="text-[#ffbc11]" />
+          <div className="flex flex-col items-center justify-center rounded-xl bg-[#0f2927] px-6 py-16 text-center">
+            <ShoppingBag size={52} className="text-[#eab308]" />
             <h2 className="mt-4 text-2xl font-bold">Seu carrinho está vazio</h2>
-            <p className="mt-2 text-white/75">
+            <p className="mt-2 text-white/90">
               Explore nosso catálogo de jogos e moedas para começar.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link
                 href="/produtos"
-                className="rounded-md bg-[#ffbc11] px-6 py-3 font-bold text-[#002c2b] transition hover:brightness-110"
+                className="rounded-md bg-[#eab308] px-6 py-3 font-bold text-[#071615] transition hover:brightness-110"
               >
                 Ver jogos
               </Link>
               <Link
                 href="/"
-                className="rounded-md bg-[#002c2b] px-6 py-3 font-bold text-white transition hover:bg-[#0a837f]"
+                className="rounded-md bg-[#071615] px-6 py-3 font-bold text-white transition hover:bg-[#0d3b37]"
               >
                 Voltar para o início
               </Link>
@@ -190,7 +201,7 @@ export default function CartPage() {
               {cart.map(({ product, quantity }) => (
                 <article
                   key={product.id}
-                  className="flex flex-col gap-4 rounded-lg bg-[#076461] p-4 shadow sm:flex-row sm:items-center"
+                  className="flex flex-col gap-4 rounded-lg bg-[#0f2927] p-4 shadow sm:flex-row sm:items-center"
                 >
                   <img
                     src={product.image}
@@ -204,27 +215,27 @@ export default function CartPage() {
                           ? "/moedas"
                           : `/produtos/${product.slug}`
                       }
-                      className="text-xl font-bold hover:text-[#ffbc11]"
+                      className="text-xl font-bold hover:text-[#eab308]"
                     >
                       {product.name}
                     </Link>
-                    <p className="text-xs text-white/70">
+                    <p className="text-xs text-white/85">
                       {product.deliveryType === "PHYSICAL"
                         ? "Produto Físico (Entrega)"
                         : "Produto Digital (Sem frete)"}
                     </p>
-                    <p className="mt-2 text-lg font-extrabold text-[#ffbc11]">
-                      {formatPrice(product.price * quantity)}
+                    <p className="mt-2 text-lg font-extrabold text-[#eab308]">
+                      {formatStorePrice(product.price * quantity)}
                     </p>
                   </div>
 
                   <div className="flex items-center justify-between gap-4 sm:justify-end">
-                    <div className="flex items-center rounded-md bg-[#002c2b]">
+                    <div className="flex items-center rounded-md bg-[#071615]">
                       <button
                         type="button"
                         onClick={() => updateQuantity(product.id, quantity - 1)}
                         aria-label="Diminuir quantidade"
-                        className="grid size-9 place-items-center transition hover:text-[#ffbc11]"
+                        className="grid size-9 place-items-center transition hover:text-[#eab308]"
                       >
                         <Minus size={16} />
                       </button>
@@ -235,7 +246,7 @@ export default function CartPage() {
                         type="button"
                         onClick={() => updateQuantity(product.id, quantity + 1)}
                         aria-label="Aumentar quantidade"
-                        className="grid size-9 place-items-center transition hover:text-[#ffbc11]"
+                        className="grid size-9 place-items-center transition hover:text-[#eab308]"
                       >
                         <Plus size={16} />
                       </button>
@@ -245,7 +256,7 @@ export default function CartPage() {
                       type="button"
                       onClick={() => removeFromCart(product.id)}
                       aria-label={`Remover ${product.name}`}
-                      className="grid size-9 place-items-center rounded-md bg-[#002c2b]/60 text-white/80 transition hover:bg-red-600 hover:text-white"
+                      className="grid size-9 place-items-center rounded-md bg-[#071615]/60 text-white/80 transition hover:bg-red-600 hover:text-white"
                     >
                       <Trash2 size={18} />
                     </button>
@@ -255,12 +266,12 @@ export default function CartPage() {
             </div>
 
             {/* Resumo: Cupom + Frete por CEP */}
-            <aside className="h-fit space-y-5 rounded-xl bg-[#076461] p-6 shadow-xl">
+            <aside className="h-fit space-y-5 rounded-xl bg-[#0f2927] p-6 shadow-xl">
               <h2 className="text-2xl font-bold">Resumo do pedido</h2>
 
               {/* Cupom */}
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#ffbc11]">
+                <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#eab308]">
                   <Tag size={14} /> Cupom de desconto (MEJOR10 ou VIP20)
                 </label>
                 <div className="flex gap-2">
@@ -268,12 +279,12 @@ export default function CartPage() {
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
                     placeholder="Digite o cupom"
-                    className="h-10 flex-1 rounded-md bg-[#002c2b] px-3 text-sm uppercase outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                    className="h-10 flex-1 rounded-md bg-[#071615] px-3 text-sm uppercase outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                   />
                   <button
                     type="button"
                     onClick={handleApplyCoupon}
-                    className="rounded-md bg-[#002c2b] px-4 text-xs font-bold text-[#ffbc11] transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+                    className="rounded-md bg-[#071615] px-4 text-xs font-bold text-[#eab308] transition hover:bg-[#eab308] hover:text-[#071615]"
                   >
                     Aplicar
                   </button>
@@ -287,7 +298,7 @@ export default function CartPage() {
 
               {/* Calcular Frete por CEP */}
               <div>
-                <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#ffbc11]">
+                <label className="mb-1.5 flex items-center gap-1.5 text-xs font-bold text-[#eab308]">
                   <Truck size={14} /> Calcular frete (CEP)
                 </label>
                 <div className="relative">
@@ -297,10 +308,10 @@ export default function CartPage() {
                     inputMode="numeric"
                     maxLength={9}
                     placeholder="00000-000"
-                    className="h-10 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                    className="h-10 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                   />
                   {loadingCep && (
-                    <span className="absolute right-3 top-2.5 text-xs text-[#ffbc11]">
+                    <span className="absolute right-3 top-2.5 text-xs text-[#eab308]">
                       Calculando...
                     </span>
                   )}
@@ -315,8 +326,8 @@ export default function CartPage() {
                         onClick={() => setSelectedShippingId(opt.id)}
                         className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-xs transition ${
                           selectedShippingId === opt.id
-                            ? "bg-[#ffbc11] text-[#002c2b]"
-                            : "bg-[#002c2b] text-white"
+                            ? "bg-[#eab308] text-[#071615]"
+                            : "bg-[#071615] text-white"
                         }`}
                       >
                         <div>
@@ -341,17 +352,17 @@ export default function CartPage() {
               {/* Totais */}
               <div className="space-y-2 border-y border-white/15 py-4 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-white/75">Subtotal</span>
-                  <span>{formatPrice(cartTotal)}</span>
+                  <span className="text-white/90">{t.subtotal}</span>
+                  <span>{formatStorePrice(cartTotal)}</span>
                 </div>
                 {appliedCoupon && (
                   <div className="flex justify-between text-[#4ade80]">
                     <span>Desconto ({appliedCoupon.code})</span>
-                    <span>-{formatPrice(discountValue)}</span>
+                    <span>-{formatStorePrice(discountValue)}</span>
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <span className="text-white/75">
+                  <span className="text-white/90">
                     {hasPhysicalItems ? "Frete" : "Entrega digital"}
                   </span>
                   <span className="font-semibold text-[#4ade80]">
@@ -365,18 +376,18 @@ export default function CartPage() {
               </div>
 
               <div className="flex items-center justify-between text-xl font-extrabold">
-                <span>Total</span>
-                <span className="text-[#ffbc11]">
-                  {formatPrice(finalTotal)}
+                <span>{t.total}</span>
+                <span className="text-[#eab308]">
+                  {formatStorePrice(finalTotal)}
                 </span>
               </div>
 
               <button
                 type="button"
                 onClick={handleProceedToBilling}
-                className="flex h-13 w-full items-center justify-center gap-2 rounded-md bg-[#ffbc11] text-base font-extrabold text-[#002c2b] transition hover:brightness-110"
+                className="flex h-13 w-full items-center justify-center gap-2 rounded-md bg-[#eab308] text-base font-extrabold text-[#071615] transition hover:brightness-110"
               >
-                Continuar <ArrowRight size={18} />
+                {t.checkoutContinue} <ArrowRight size={18} />
               </button>
             </aside>
           </div>

@@ -44,16 +44,16 @@ export default function StripePaymentPage() {
 
   if (!pending) {
     return (
-      <main className="flex min-h-screen flex-col bg-[#002c2b] text-white">
+      <main className="flex min-h-screen flex-col bg-[#071615] text-white">
         <Header />
         <section className="mx-auto flex max-w-lg flex-1 flex-col items-center justify-center px-4 py-20 text-center">
-          <CreditCard size={48} className="text-[#ffbc11]" />
+          <CreditCard size={48} className="text-[#eab308]" />
           <h1 className="mt-4 text-2xl font-extrabold">
             Nenhum pagamento Stripe pendente
           </h1>
           <Link
             href="/carrinho"
-            className="mt-6 rounded-md bg-[#ffbc11] px-6 py-3 font-bold text-[#002c2b]"
+            className="mt-6 rounded-md bg-[#eab308] px-6 py-3 font-bold text-[#071615]"
           >
             Voltar ao carrinho
           </Link>
@@ -94,18 +94,18 @@ export default function StripePaymentPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col bg-[#002c2b] text-white">
+    <main className="flex min-h-screen flex-col bg-[#071615] text-white">
       <Header />
 
       <section className="mx-auto w-full max-w-[760px] flex-1 px-4 py-10">
         <Link
           href="/carrinho"
-          className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white/75 hover:text-[#ffbc11]"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90 hover:text-[#eab308]"
         >
           <ArrowLeft size={16} /> Voltar ao carrinho
         </Link>
 
-        <div className="rounded-2xl bg-[#076461] p-6 shadow-2xl sm:p-8">
+        <div className="rounded-2xl bg-[#0f2927] p-6 shadow-2xl sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-5">
             <div className="flex items-center gap-3">
               <div className="grid size-12 place-items-center rounded-xl bg-[#635bff] text-white">
@@ -115,15 +115,15 @@ export default function StripePaymentPage() {
                 <h1 className="text-2xl font-extrabold">
                   Pagamento com Cartão (Stripe)
                 </h1>
-                <p className="text-xs text-white/75">
+                <p className="text-xs text-white/90">
                   Faturamento: {pending.billing.fullName} • CPF{" "}
                   {pending.billing.cpf}
                 </p>
               </div>
             </div>
             <div className="text-right">
-              <p className="text-xs text-white/70">Total</p>
-              <p className="text-2xl font-extrabold text-[#ffbc11]">
+              <p className="text-xs text-white/85">Total</p>
+              <p className="text-2xl font-extrabold text-[#eab308]">
                 {formatPrice(pending.total)}
               </p>
             </div>
@@ -140,7 +140,7 @@ export default function StripePaymentPage() {
                 maxLength={19}
                 value={cardNumber}
                 onChange={(e) => setCardNumber(e.target.value)}
-                className="h-12 w-full rounded-md bg-[#002c2b] px-4 text-sm outline-none ring-1 ring-white/10 focus:ring-[#635bff]"
+                className="h-12 w-full rounded-md bg-[#071615] px-4 text-sm outline-none ring-1 ring-white/10 focus:ring-[#635bff]"
               />
             </div>
 
@@ -152,7 +152,7 @@ export default function StripePaymentPage() {
                 placeholder="Nome completo"
                 value={cardName}
                 onChange={(e) => setCardName(e.target.value)}
-                className="h-12 w-full rounded-md bg-[#002c2b] px-4 text-sm outline-none ring-1 ring-white/10 focus:ring-[#635bff]"
+                className="h-12 w-full rounded-md bg-[#071615] px-4 text-sm outline-none ring-1 ring-white/10 focus:ring-[#635bff]"
               />
             </div>
 
@@ -166,7 +166,7 @@ export default function StripePaymentPage() {
                   maxLength={5}
                   value={expiry}
                   onChange={(e) => setExpiry(e.target.value)}
-                  className="h-12 w-full rounded-md bg-[#002c2b] px-4 text-sm outline-none ring-1 ring-white/10 focus:ring-[#635bff]"
+                  className="h-12 w-full rounded-md bg-[#071615] px-4 text-sm outline-none ring-1 ring-white/10 focus:ring-[#635bff]"
                 />
               </div>
               <div>
@@ -179,7 +179,7 @@ export default function StripePaymentPage() {
                   maxLength={4}
                   value={cvv}
                   onChange={(e) => setCvv(e.target.value.replace(/\D/g, ""))}
-                  className="h-12 w-full rounded-md bg-[#002c2b] px-4 text-sm outline-none ring-1 ring-white/10 focus:ring-[#635bff]"
+                  className="h-12 w-full rounded-md bg-[#071615] px-4 text-sm outline-none ring-1 ring-white/10 focus:ring-[#635bff]"
                 />
               </div>
             </div>
@@ -195,7 +195,7 @@ export default function StripePaymentPage() {
                 : `Pagar ${formatPrice(pending.total)} com Stripe`}
             </button>
 
-            <p className="flex items-center justify-center gap-1.5 text-xs text-white/70">
+            <p className="flex items-center justify-center gap-1.5 text-xs text-white/85">
               <ShieldCheck size={14} className="text-[#4ade80]" />
               Checkout preparado para Stripe • Endereço: {pending.billing.street}
               , {pending.billing.number} - {pending.billing.city}/

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   BarChart3,
   Coins,
   CreditCard,
@@ -23,6 +24,7 @@ import {
 import toast from "react-hot-toast";
 import { Header } from "@/app/components/layout/Header";
 import { Footer } from "@/app/components/layout/Footer";
+import { AdminCharts } from "@/app/components/admin/AdminCharts";
 import { formatPrice, Product } from "@/lib/catalog";
 import { OrderRecord, useStore } from "@/context/StoreContext";
 
@@ -509,24 +511,24 @@ export default function AdminPage() {
 
   if (!user.isAdmin) {
     return (
-      <main className="flex min-h-screen flex-col bg-[#002c2b] text-white">
+      <main className="flex min-h-screen flex-col bg-[#071615] text-white">
         <Header />
         <section className="mx-auto flex max-w-lg flex-1 flex-col items-center justify-center px-4 py-20 text-center">
-          <Lock size={48} className="text-[#ffbc11]" />
+          <Lock size={48} className="text-[#eab308]" />
           <h1 className="mt-4 text-3xl font-extrabold">Acesso restrito</h1>
-          <p className="mt-2 text-sm text-white/75">
+          <p className="mt-2 text-sm text-white/90">
             Esta área é exclusiva para administradores da loja MEJOR.
           </p>
           <div className="mt-6 flex gap-3">
             <Link
               href="/"
-              className="rounded-md bg-[#ffbc11] px-6 py-3 font-bold text-[#002c2b]"
+              className="rounded-md bg-[#eab308] px-6 py-3 font-bold text-[#071615]"
             >
               Voltar à loja
             </Link>
             <Link
               href="/login"
-              className="rounded-md bg-[#076461] px-6 py-3 font-bold text-white"
+              className="rounded-md bg-[#0f2927] px-6 py-3 font-bold text-white"
             >
               Entrar
             </Link>
@@ -538,19 +540,28 @@ export default function AdminPage() {
   }
 
   return (
-    <main className="flex min-h-screen flex-col bg-[#002c2b] text-white">
+    <main className="flex min-h-screen flex-col bg-[#071615] text-white">
       <Header />
 
       <section className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-10">
+        <div className="mb-4">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-md bg-[#0f2927] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#eab308] hover:text-[#071615]"
+          >
+            <ArrowLeft size={16} /> Voltar para a página inicial
+          </Link>
+        </div>
+
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-extrabold">Painel Administrativo</h1>
-            <p className="mt-1 text-sm text-white/70">
+            <p className="mt-1 text-sm text-white/85">
               Gerencie jogos, serviços, categorias e moedas de jogos da vitrine.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 rounded-lg bg-[#076461] p-1.5">
+          <div className="flex flex-wrap gap-1.5 rounded-lg bg-[#0f2927] p-1.5">
             {[
               { id: "dashboard", label: "Visão Geral", icon: BarChart3 },
               { id: "jogos", label: "Produtos", icon: Gamepad2 },
@@ -570,8 +581,8 @@ export default function AdminPage() {
                   }
                   className={`flex items-center gap-1.5 rounded-md px-3 py-2 text-xs font-bold transition sm:text-sm ${
                     activeTab === tab.id
-                      ? "bg-[#ffbc11] text-[#002c2b]"
-                      : "text-white hover:bg-[#002c2b]/40"
+                      ? "bg-[#eab308] text-[#071615]"
+                      : "text-white hover:bg-[#071615]/40"
                   }`}
                 >
                   <Icon size={15} /> {tab.label}
@@ -584,10 +595,10 @@ export default function AdminPage() {
         {activeTab === "dashboard" ? (
           <div className="space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-xl font-bold text-[#ffbc11]">
+              <h2 className="text-xl font-bold text-[#eab308]">
                 Indicadores principais (KPIs)
               </h2>
-              <div className="flex gap-1.5 rounded-md bg-[#076461] p-1 text-xs font-bold">
+              <div className="flex gap-1.5 rounded-md bg-[#0f2927] p-1 text-xs font-bold">
                 {(["hoje", "7d", "30d", "todos"] as const).map((p) => (
                   <button
                     key={p}
@@ -595,7 +606,7 @@ export default function AdminPage() {
                     onClick={() => setPeriod(p)}
                     className={`rounded px-3 py-1.5 uppercase transition ${
                       period === p
-                        ? "bg-[#ffbc11] text-[#002c2b]"
+                        ? "bg-[#eab308] text-[#071615]"
                         : "text-white/80 hover:text-white"
                     }`}
                   >
@@ -606,50 +617,52 @@ export default function AdminPage() {
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-xl bg-[#076461] p-5 shadow-lg">
-                <p className="text-xs font-semibold uppercase text-white/70">
+              <div className="rounded-xl bg-[#0f2927] p-5 shadow-lg">
+                <p className="text-xs font-semibold uppercase text-white/85">
                   Receita Total
                 </p>
                 <p className="mt-1 text-3xl font-extrabold text-[#4ade80]">
                   {formatPrice(totalRevenue)}
                 </p>
               </div>
-              <div className="rounded-xl bg-[#076461] p-5 shadow-lg">
-                <p className="text-xs font-semibold uppercase text-white/70">
+              <div className="rounded-xl bg-[#0f2927] p-5 shadow-lg">
+                <p className="text-xs font-semibold uppercase text-white/85">
                   Pedidos
                 </p>
-                <p className="mt-1 text-3xl font-extrabold text-[#ffbc11]">
+                <p className="mt-1 text-3xl font-extrabold text-[#eab308]">
                   {orders.length}
                 </p>
               </div>
-              <div className="rounded-xl bg-[#076461] p-5 shadow-lg">
-                <p className="text-xs font-semibold uppercase text-white/70">
+              <div className="rounded-xl bg-[#0f2927] p-5 shadow-lg">
+                <p className="text-xs font-semibold uppercase text-white/85">
                   Ticket Médio
                 </p>
                 <p className="mt-1 text-3xl font-extrabold text-white">
                   {formatPrice(averageTicket)}
                 </p>
               </div>
-              <div className="rounded-xl bg-[#076461] p-5 shadow-lg">
-                <p className="text-xs font-semibold uppercase text-white/70">
+              <div className="rounded-xl bg-[#0f2927] p-5 shadow-lg">
+                <p className="text-xs font-semibold uppercase text-white/85">
                   Clientes / Produtos
                 </p>
                 <p className="mt-1 text-3xl font-extrabold text-white">
                   {customers.length}{" "}
-                  <span className="text-base font-normal text-white/60">
+                  <span className="text-base font-normal text-white/80">
                     / {products.length} itens
                   </span>
                 </p>
               </div>
             </div>
 
+            <AdminCharts products={products} orders={orders} />
+
             <div className="grid gap-6 lg:grid-cols-2">
-              <div className="rounded-xl bg-[#076461] p-6 shadow-xl">
-                <h3 className="mb-4 text-lg font-bold text-[#ffbc11]">
+              <div className="rounded-xl bg-[#0f2927] p-6 shadow-xl">
+                <h3 className="mb-4 text-lg font-bold text-[#eab308]">
                   Últimos pedidos
                 </h3>
                 {orders.length === 0 ? (
-                  <p className="text-sm text-white/70">
+                  <p className="text-sm text-white/85">
                     Nenhum pedido registrado ainda.
                   </p>
                 ) : (
@@ -657,11 +670,11 @@ export default function AdminPage() {
                     {orders.slice(0, 5).map((o) => (
                       <div
                         key={o.id}
-                        className="flex items-center justify-between rounded-lg bg-[#002c2b] px-4 py-3 text-sm"
+                        className="flex items-center justify-between rounded-lg bg-[#071615] px-4 py-3 text-sm"
                       >
                         <div>
-                          <p className="font-bold text-[#ffbc11]">{o.id}</p>
-                          <p className="text-xs text-white/70">
+                          <p className="font-bold text-[#eab308]">{o.id}</p>
+                          <p className="text-xs text-white/85">
                             {o.customerName || "Cliente"} • {o.date}
                           </p>
                         </div>
@@ -674,24 +687,24 @@ export default function AdminPage() {
                 )}
               </div>
 
-              <div className="rounded-xl bg-[#076461] p-6 shadow-xl">
-                <h3 className="mb-4 text-lg font-bold text-[#ffbc11]">
+              <div className="rounded-xl bg-[#0f2927] p-6 shadow-xl">
+                <h3 className="mb-4 text-lg font-bold text-[#eab308]">
                   Resumo da loja
                 </h3>
                 <ul className="space-y-3 text-sm text-white/90">
-                  <li className="flex justify-between rounded-lg bg-[#002c2b] px-4 py-3">
+                  <li className="flex justify-between rounded-lg bg-[#071615] px-4 py-3">
                     <span>Categorias ativas</span>
-                    <strong className="text-[#ffbc11]">{categories.length}</strong>
+                    <strong className="text-[#eab308]">{categories.length}</strong>
                   </li>
-                  <li className="flex justify-between rounded-lg bg-[#002c2b] px-4 py-3">
+                  <li className="flex justify-between rounded-lg bg-[#071615] px-4 py-3">
                     <span>Jogos de moedas cadastrados</span>
-                    <strong className="text-[#ffbc11]">
+                    <strong className="text-[#eab308]">
                       {gameCurrencies.length}
                     </strong>
                   </li>
-                  <li className="flex justify-between rounded-lg bg-[#002c2b] px-4 py-3">
+                  <li className="flex justify-between rounded-lg bg-[#071615] px-4 py-3">
                     <span>Cupons promocionais ativos</span>
-                    <strong className="text-[#ffbc11]">
+                    <strong className="text-[#eab308]">
                       {coupons.filter((c) => c.active).length}
                     </strong>
                   </li>
@@ -700,12 +713,12 @@ export default function AdminPage() {
             </div>
           </div>
         ) : activeTab === "clientes" ? (
-          <div className="rounded-xl bg-[#076461] p-6 shadow-xl">
-            <h2 className="mb-4 text-xl font-bold text-[#ffbc11]">
+          <div className="rounded-xl bg-[#0f2927] p-6 shadow-xl">
+            <h2 className="mb-4 text-xl font-bold text-[#eab308]">
               Clientes e Permissões ({customers.length})
             </h2>
             {customers.length === 0 ? (
-              <p className="py-8 text-center text-sm text-white/70">
+              <p className="py-8 text-center text-sm text-white/85">
                 Nenhum cliente encontrado no banco de dados.
               </p>
             ) : (
@@ -713,22 +726,22 @@ export default function AdminPage() {
                 {customers.map((c) => (
                   <div
                     key={c.id}
-                    className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-[#002c2b] p-4"
+                    className="flex flex-wrap items-center justify-between gap-4 rounded-lg bg-[#071615] p-4"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="grid size-10 place-items-center rounded-full bg-[#076461] font-bold text-[#ffbc11]">
+                      <div className="grid size-10 place-items-center rounded-full bg-[#0f2927] font-bold text-[#eab308]">
                         {c.displayName.charAt(0).toUpperCase()}
                       </div>
                       <div>
                         <p className="font-bold text-white">
                           {c.fullName}{" "}
                           {c.isAdmin && (
-                            <span className="ml-1 rounded bg-[#ffbc11] px-2 py-0.5 text-[10px] font-extrabold text-[#002c2b]">
+                            <span className="ml-1 rounded bg-[#eab308] px-2 py-0.5 text-[10px] font-extrabold text-[#071615]">
                               ADMIN
                             </span>
                           )}
                         </p>
-                        <p className="text-xs text-white/65">
+                        <p className="text-xs text-white/85">
                           {c.email} • {c.ordersCount} pedido(s) • Cadastro:{" "}
                           {c.createdAt}
                         </p>
@@ -736,7 +749,7 @@ export default function AdminPage() {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <span className="text-sm font-bold text-[#ffbc11]">
+                      <span className="text-sm font-bold text-[#eab308]">
                         {formatPrice(c.balance)}
                       </span>
                       <button
@@ -745,7 +758,7 @@ export default function AdminPage() {
                         className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-bold transition ${
                           c.isAdmin
                             ? "bg-red-600/80 text-white hover:bg-red-600"
-                            : "bg-[#076461] text-[#ffbc11] hover:bg-[#ffbc11] hover:text-[#002c2b]"
+                            : "bg-[#0f2927] text-[#eab308] hover:bg-[#eab308] hover:text-[#071615]"
                         }`}
                       >
                         <ShieldCheck size={14} />
@@ -772,16 +785,16 @@ export default function AdminPage() {
                 setCouponCode("");
                 toast.success(`Cupom ${code} criado!`);
               }}
-              className="h-fit space-y-4 rounded-xl bg-[#076461] p-6 shadow-xl"
+              className="h-fit space-y-4 rounded-xl bg-[#0f2927] p-6 shadow-xl"
             >
-              <h2 className="text-xl font-bold text-[#ffbc11]">
+              <h2 className="text-xl font-bold text-[#eab308]">
                 Criar cupom de desconto
               </h2>
               <input
                 placeholder="Código (ex: PROMO15)"
                 value={couponCode}
                 onChange={(e) => setCouponCode(e.target.value)}
-                className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm uppercase outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm uppercase outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
               />
               <input
                 type="number"
@@ -790,31 +803,31 @@ export default function AdminPage() {
                 placeholder="Desconto (%)"
                 value={couponDiscount}
                 onChange={(e) => setCouponDiscount(e.target.value)}
-                className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
               />
               <button
                 type="submit"
-                className="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#ffbc11] font-extrabold text-[#002c2b]"
+                className="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#eab308] font-extrabold text-[#071615]"
               >
                 <Plus size={16} /> Criar cupom
               </button>
             </form>
 
-            <div className="rounded-xl bg-[#076461] p-6 shadow-xl">
-              <h2 className="mb-4 text-xl font-bold text-[#ffbc11]">
+            <div className="rounded-xl bg-[#0f2927] p-6 shadow-xl">
+              <h2 className="mb-4 text-xl font-bold text-[#eab308]">
                 Cupons cadastrados ({coupons.length})
               </h2>
               <div className="space-y-3">
                 {coupons.map((c) => (
                   <div
                     key={c.code}
-                    className="flex items-center justify-between rounded-lg bg-[#002c2b] p-4"
+                    className="flex items-center justify-between rounded-lg bg-[#071615] p-4"
                   >
                     <div>
-                      <p className="font-mono text-lg font-extrabold text-[#ffbc11]">
+                      <p className="font-mono text-lg font-extrabold text-[#eab308]">
                         {c.code}
                       </p>
-                      <p className="text-xs text-white/75">
+                      <p className="text-xs text-white/90">
                         {c.discount}% de desconto •{" "}
                         {c.active ? "Ativo" : "Pausado"}
                       </p>
@@ -831,7 +844,7 @@ export default function AdminPage() {
                             )
                           )
                         }
-                        className="rounded-md bg-[#076461] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#0a837f]"
+                        className="rounded-md bg-[#0f2927] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#0d3b37]"
                       >
                         {c.active ? "Pausar" : "Ativar"}
                       </button>
@@ -859,9 +872,9 @@ export default function AdminPage() {
               updateHomeConfig(layoutDraft);
               toast.success("Configurações gerais e layout salvos!");
             }}
-            className="max-w-3xl space-y-6 rounded-xl bg-[#076461] p-6 shadow-xl"
+            className="max-w-3xl space-y-6 rounded-xl bg-[#0f2927] p-6 shadow-xl"
           >
-            <h2 className="text-xl font-bold text-[#ffbc11]">
+            <h2 className="text-xl font-bold text-[#eab308]">
               Personalizar textos da Página Inicial (Home)
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -872,7 +885,7 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setLayoutDraft({ ...layoutDraft, recentTitle: e.target.value })
                   }
-                  className="mt-1.5 h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="mt-1.5 h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
               </label>
               <label className="text-sm font-semibold">
@@ -882,7 +895,7 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setLayoutDraft({ ...layoutDraft, forYouTitle: e.target.value })
                   }
-                  className="mt-1.5 h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="mt-1.5 h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
               </label>
               <label className="text-sm font-semibold">
@@ -892,7 +905,7 @@ export default function AdminPage() {
                   onChange={(e) =>
                     setLayoutDraft({ ...layoutDraft, dealsTitle: e.target.value })
                   }
-                  className="mt-1.5 h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="mt-1.5 h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
               </label>
               <label className="text-sm font-semibold">
@@ -905,7 +918,7 @@ export default function AdminPage() {
                       topPicksTitle: e.target.value,
                     })
                   }
-                  className="mt-1.5 h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="mt-1.5 h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
               </label>
               <label className="text-sm font-semibold sm:col-span-2">
@@ -918,14 +931,14 @@ export default function AdminPage() {
                       currenciesTitle: e.target.value,
                     })
                   }
-                  className="mt-1.5 h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="mt-1.5 h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
               </label>
             </div>
 
             <hr className="border-white/15" />
 
-            <h2 className="text-xl font-bold text-[#ffbc11]">
+            <h2 className="text-xl font-bold text-[#eab308]">
               Configurações gerais da loja
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -939,7 +952,7 @@ export default function AdminPage() {
                       storeName: e.target.value,
                     })
                   }
-                  className="mt-1.5 h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="mt-1.5 h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
               </label>
               <label className="text-sm font-semibold">
@@ -952,13 +965,13 @@ export default function AdminPage() {
                       supportEmail: e.target.value,
                     })
                   }
-                  className="mt-1.5 h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="mt-1.5 h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
               </label>
             </div>
 
             <div>
-              <p className="mb-2 flex items-center gap-2 text-sm font-bold text-[#ffbc11]">
+              <p className="mb-2 flex items-center gap-2 text-sm font-bold text-[#eab308]">
                 <CreditCard size={16} /> Meios de pagamento ativos
               </p>
               <div className="grid gap-2 sm:grid-cols-2">
@@ -972,7 +985,7 @@ export default function AdminPage() {
                 ).map(([key, label]) => (
                   <label
                     key={key}
-                    className="flex cursor-pointer items-center gap-2.5 rounded-md bg-[#002c2b] px-3 py-2.5 text-sm"
+                    className="flex cursor-pointer items-center gap-2.5 rounded-md bg-[#071615] px-3 py-2.5 text-sm"
                   >
                     <input
                       type="checkbox"
@@ -983,7 +996,7 @@ export default function AdminPage() {
                           [key]: e.target.checked,
                         })
                       }
-                      className="size-4 accent-[#ffbc11]"
+                      className="size-4 accent-[#eab308]"
                     />
                     {label}
                   </label>
@@ -1002,13 +1015,13 @@ export default function AdminPage() {
                     refundPolicy: e.target.value,
                   })
                 }
-                className="mt-1.5 w-full rounded-md bg-[#002c2b] p-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                className="mt-1.5 w-full rounded-md bg-[#071615] p-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
               />
             </label>
 
             <button
               type="submit"
-              className="h-11 rounded-md bg-[#ffbc11] px-6 font-extrabold text-[#002c2b] transition hover:brightness-110"
+              className="h-11 rounded-md bg-[#eab308] px-6 font-extrabold text-[#071615] transition hover:brightness-110"
             >
               Salvar configurações
             </button>
@@ -1016,16 +1029,16 @@ export default function AdminPage() {
         ) : activeTab === "pedidos" ? (
           <div className="space-y-6">
             <div className="grid gap-4 sm:grid-cols-3">
-              <div className="rounded-xl bg-[#076461] p-5 shadow-lg">
-                <p className="text-xs font-semibold uppercase tracking-wider text-white/70">
+              <div className="rounded-xl bg-[#0f2927] p-5 shadow-lg">
+                <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
                   Total de pedidos
                 </p>
-                <p className="mt-1 text-3xl font-extrabold text-[#ffbc11]">
+                <p className="mt-1 text-3xl font-extrabold text-[#eab308]">
                   {orders.length}
                 </p>
               </div>
-              <div className="rounded-xl bg-[#076461] p-5 shadow-lg">
-                <p className="text-xs font-semibold uppercase tracking-wider text-white/70">
+              <div className="rounded-xl bg-[#0f2927] p-5 shadow-lg">
+                <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
                   Faturamento total
                 </p>
                 <p className="mt-1 text-3xl font-extrabold text-[#4ade80]">
@@ -1034,8 +1047,8 @@ export default function AdminPage() {
                   )}
                 </p>
               </div>
-              <div className="rounded-xl bg-[#076461] p-5 shadow-lg">
-                <p className="text-xs font-semibold uppercase tracking-wider text-white/70">
+              <div className="rounded-xl bg-[#0f2927] p-5 shadow-lg">
+                <p className="text-xs font-semibold uppercase tracking-wider text-white/85">
                   Itens vendidos
                 </p>
                 <p className="mt-1 text-3xl font-extrabold text-white">
@@ -1049,12 +1062,12 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <div className="rounded-xl bg-[#076461] p-6 shadow-xl">
-              <h2 className="mb-4 text-xl font-bold text-[#ffbc11]">
+            <div className="rounded-xl bg-[#0f2927] p-6 shadow-xl">
+              <h2 className="mb-4 text-xl font-bold text-[#eab308]">
                 Histórico de Pedidos dos Clientes
               </h2>
               {orders.length === 0 ? (
-                <p className="py-8 text-center text-sm text-white/70">
+                <p className="py-8 text-center text-sm text-white/85">
                   Nenhum pedido foi realizado ainda.
                 </p>
               ) : (
@@ -1062,27 +1075,27 @@ export default function AdminPage() {
                   {orders.map((order) => (
                     <div
                       key={order.id}
-                      className="rounded-lg bg-[#002c2b] p-4 shadow"
+                      className="rounded-lg bg-[#071615] p-4 shadow"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
                         <div className="flex items-center gap-3">
-                          <div className="grid size-10 place-items-center rounded-full bg-[#076461] text-[#ffbc11]">
+                          <div className="grid size-10 place-items-center rounded-full bg-[#0f2927] text-[#eab308]">
                             <User size={18} />
                           </div>
                           <div>
                             <p className="font-bold text-white">
                               {order.customerName || "Cliente Mejor"}
                             </p>
-                            <p className="text-xs text-white/65">
+                            <p className="text-xs text-white/85">
                               {order.customerEmail || "sem-email@mejor.com"}
                             </p>
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="font-extrabold text-[#ffbc11]">
+                          <p className="font-extrabold text-[#eab308]">
                             {order.id}
                           </p>
-                          <p className="text-xs text-white/65">{order.date}</p>
+                          <p className="text-xs text-white/85">{order.date}</p>
                         </div>
                       </div>
 
@@ -1108,7 +1121,7 @@ export default function AdminPage() {
                           onChange={(e) =>
                             handleUpdateOrderStatus(order.id, e.target.value)
                           }
-                          className="rounded-md bg-[#076461] px-3 py-1.5 text-xs font-bold text-[#ffbc11] outline-none"
+                          className="rounded-md bg-[#0f2927] px-3 py-1.5 text-xs font-bold text-[#eab308] outline-none"
                         >
                           <option value="PENDING">Pendente</option>
                           <option value="PAID">Pago</option>
@@ -1116,7 +1129,7 @@ export default function AdminPage() {
                           <option value="CANCELED">Cancelado</option>
                           <option value="REFUNDED">Reembolsado</option>
                         </select>
-                        <span className="text-lg text-[#ffbc11]">
+                        <span className="text-lg text-[#eab308]">
                           {formatPrice(order.total)}
                         </span>
                       </div>
@@ -1130,8 +1143,8 @@ export default function AdminPage() {
           <div className="grid gap-8 lg:grid-cols-[380px_1fr]">
             <div className="space-y-6">
               {/* Selecionar jogo */}
-              <div className="rounded-xl bg-[#076461] p-6 shadow-xl">
-                <h2 className="mb-3 text-lg font-bold text-[#ffbc11]">
+              <div className="rounded-xl bg-[#0f2927] p-6 shadow-xl">
+                <h2 className="mb-3 text-lg font-bold text-[#eab308]">
                   Selecionar jogo
                 </h2>
                 <div className="flex flex-wrap gap-2">
@@ -1145,8 +1158,8 @@ export default function AdminPage() {
                       }}
                       className={`rounded-md px-3 py-1.5 text-xs font-bold transition ${
                         activeCurrency?.slug === gc.slug
-                          ? "bg-[#ffbc11] text-[#002c2b]"
-                          : "bg-[#002c2b] text-white hover:bg-[#002c2b]/70"
+                          ? "bg-[#eab308] text-[#071615]"
+                          : "bg-[#071615] text-white hover:bg-[#071615]/70"
                       }`}
                     >
                       {gc.gameName} ({gc.currencyName})
@@ -1158,26 +1171,26 @@ export default function AdminPage() {
               {/* Criar nova moeda de jogo */}
               <form
                 onSubmit={handleCreateGameCurrency}
-                className="space-y-3 rounded-xl bg-[#076461] p-6 shadow-xl"
+                className="space-y-3 rounded-xl bg-[#0f2927] p-6 shadow-xl"
               >
-                <h2 className="text-lg font-bold text-[#ffbc11]">
+                <h2 className="text-lg font-bold text-[#eab308]">
                   Adicionar novo jogo de moedas
                 </h2>
                 <input
                   placeholder="Nome do jogo (ex: Call of Duty)"
                   value={newGameName}
                   onChange={(e) => setNewGameName(e.target.value)}
-                  className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
                 <input
                   placeholder="Nome da moeda (ex: COD Points)"
                   value={newCurrencyLabel}
                   onChange={(e) => setNewCurrencyLabel(e.target.value)}
-                  className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
                 <button
                   type="submit"
-                  className="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#ffbc11] text-sm font-extrabold text-[#002c2b] transition hover:brightness-110"
+                  className="flex h-11 w-full items-center justify-center gap-2 rounded-md bg-[#eab308] text-sm font-extrabold text-[#071615] transition hover:brightness-110"
                 >
                   <Plus size={16} /> Criar moeda de jogo
                 </button>
@@ -1189,9 +1202,9 @@ export default function AdminPage() {
                 {/* Form de pacote */}
                 <form
                   onSubmit={handleSavePack}
-                  className="space-y-4 rounded-xl bg-[#076461] p-6 shadow-xl"
+                  className="space-y-4 rounded-xl bg-[#0f2927] p-6 shadow-xl"
                 >
-                  <h2 className="text-xl font-bold text-[#ffbc11]">
+                  <h2 className="text-xl font-bold text-[#eab308]">
                     {editingPackId ? "Editar pacote" : "Adicionar pacote"} —{" "}
                     {activeCurrency.gameName} ({activeCurrency.currencyName})
                   </h2>
@@ -1200,25 +1213,25 @@ export default function AdminPage() {
                       placeholder={`Nome (ex: 1.000 ${activeCurrency.currencyName})`}
                       value={packName}
                       onChange={(e) => setPackName(e.target.value)}
-                      className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                      className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                     />
                     <input
                       placeholder="Preço (ex: 49.90)"
                       value={packPrice}
                       onChange={(e) => setPackPrice(e.target.value)}
-                      className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                      className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                     />
                     <input
                       placeholder="URL da imagem (opcional)"
                       value={packImage}
                       onChange={(e) => setPackImage(e.target.value)}
-                      className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                      className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                     />
                   </div>
                   <div className="flex gap-3">
                     <button
                       type="submit"
-                      className="flex h-11 items-center gap-2 rounded-md bg-[#ffbc11] px-6 text-sm font-extrabold text-[#002c2b] transition hover:brightness-110"
+                      className="flex h-11 items-center gap-2 rounded-md bg-[#eab308] px-6 text-sm font-extrabold text-[#071615] transition hover:brightness-110"
                     >
                       {editingPackId ? <Pencil size={16} /> : <Plus size={16} />}
                       {editingPackId ? "Salvar pacote" : "Adicionar pacote"}
@@ -1227,7 +1240,7 @@ export default function AdminPage() {
                       <button
                         type="button"
                         onClick={resetPackForm}
-                        className="flex h-11 items-center gap-1.5 rounded-md bg-[#002c2b] px-4 text-sm font-bold text-white transition hover:bg-red-600"
+                        className="flex h-11 items-center gap-1.5 rounded-md bg-[#071615] px-4 text-sm font-bold text-white transition hover:bg-red-600"
                       >
                         <X size={15} /> Cancelar
                       </button>
@@ -1236,13 +1249,13 @@ export default function AdminPage() {
                 </form>
 
                 {/* Lista de pacotes */}
-                <div className="rounded-xl bg-[#076461] p-6 shadow-xl">
+                <div className="rounded-xl bg-[#0f2927] p-6 shadow-xl">
                   <h3 className="mb-4 text-lg font-bold">
                     Pacotes de {activeCurrency.gameName} (
                     {activeCurrency.packs.length})
                   </h3>
                   {activeCurrency.packs.length === 0 ? (
-                    <p className="text-sm text-white/70">
+                    <p className="text-sm text-white/85">
                       Nenhum pacote cadastrado ainda para este jogo.
                     </p>
                   ) : (
@@ -1250,7 +1263,7 @@ export default function AdminPage() {
                       {activeCurrency.packs.map((pack) => (
                         <div
                           key={pack.id}
-                          className="flex items-center gap-4 rounded-lg bg-[#002c2b] p-3"
+                          className="flex items-center gap-4 rounded-lg bg-[#071615] p-3"
                         >
                           <img
                             src={pack.image}
@@ -1259,7 +1272,7 @@ export default function AdminPage() {
                           />
                           <div className="min-w-0 flex-1">
                             <p className="truncate font-bold">{pack.name}</p>
-                            <p className="text-xs font-bold text-[#ffbc11]">
+                            <p className="text-xs font-bold text-[#eab308]">
                               {formatPrice(pack.price)}
                             </p>
                           </div>
@@ -1272,7 +1285,7 @@ export default function AdminPage() {
                               setPackImage(pack.image);
                             }}
                             aria-label={`Editar ${pack.name}`}
-                            className="grid size-9 place-items-center rounded-md bg-white/10 text-[#ffbc11] transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+                            className="grid size-9 place-items-center rounded-md bg-white/10 text-[#eab308] transition hover:bg-[#eab308] hover:text-[#071615]"
                           >
                             <Pencil size={15} />
                           </button>
@@ -1299,11 +1312,11 @@ export default function AdminPage() {
         <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <form
             onSubmit={handleCreate}
-            className="space-y-6 rounded-xl bg-[#076461] p-6 shadow-xl"
+            className="space-y-6 rounded-xl bg-[#0f2927] p-6 shadow-xl"
           >
             {/* 1. Informações Básicas + Categoria */}
             <div>
-              <h2 className="mb-3 text-lg font-bold text-[#ffbc11]">
+              <h2 className="mb-3 text-lg font-bold text-[#eab308]">
                 1. Informações básicas e Categoria
               </h2>
               <div className="space-y-3">
@@ -1317,8 +1330,8 @@ export default function AdminPage() {
                       onClick={() => setProductType("jogo")}
                       className={`rounded-md px-4 py-1.5 text-xs font-bold transition ${
                         productType === "jogo"
-                          ? "bg-[#ffbc11] text-[#002c2b]"
-                          : "bg-[#002c2b] text-white hover:bg-[#002c2b]/70"
+                          ? "bg-[#eab308] text-[#071615]"
+                          : "bg-[#071615] text-white hover:bg-[#071615]/70"
                       }`}
                     >
                       Jogo
@@ -1328,8 +1341,8 @@ export default function AdminPage() {
                       onClick={() => setProductType("servico")}
                       className={`rounded-md px-4 py-1.5 text-xs font-bold transition ${
                         productType === "servico"
-                          ? "bg-[#ffbc11] text-[#002c2b]"
-                          : "bg-[#002c2b] text-white hover:bg-[#002c2b]/70"
+                          ? "bg-[#eab308] text-[#071615]"
+                          : "bg-[#071615] text-white hover:bg-[#071615]/70"
                       }`}
                     >
                       Serviço
@@ -1347,8 +1360,8 @@ export default function AdminPage() {
                       onClick={() => setDeliveryType("DIGITAL")}
                       className={`rounded-md px-3.5 py-1.5 text-xs font-bold transition ${
                         deliveryType === "DIGITAL"
-                          ? "bg-[#ffbc11] text-[#002c2b]"
-                          : "bg-[#002c2b] text-white hover:bg-[#002c2b]/70"
+                          ? "bg-[#eab308] text-[#071615]"
+                          : "bg-[#071615] text-white hover:bg-[#071615]/70"
                       }`}
                     >
                       Digital (sem frete)
@@ -1358,8 +1371,8 @@ export default function AdminPage() {
                       onClick={() => setDeliveryType("PHYSICAL")}
                       className={`rounded-md px-3.5 py-1.5 text-xs font-bold transition ${
                         deliveryType === "PHYSICAL"
-                          ? "bg-[#ffbc11] text-[#002c2b]"
-                          : "bg-[#002c2b] text-white hover:bg-[#002c2b]/70"
+                          ? "bg-[#eab308] text-[#071615]"
+                          : "bg-[#071615] text-white hover:bg-[#071615]/70"
                       }`}
                     >
                       Entrega Física (calcula frete)
@@ -1375,7 +1388,7 @@ export default function AdminPage() {
                   }
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
 
                 <div>
@@ -1390,8 +1403,8 @@ export default function AdminPage() {
                         onClick={() => setCategory(cat)}
                         className={`rounded-md px-3.5 py-1.5 text-xs font-bold transition ${
                           category === cat
-                            ? "bg-[#ffbc11] text-[#002c2b]"
-                            : "bg-[#002c2b] text-white hover:bg-[#002c2b]/70"
+                            ? "bg-[#eab308] text-[#071615]"
+                            : "bg-[#071615] text-white hover:bg-[#071615]/70"
                         }`}
                       >
                         {cat}
@@ -1405,13 +1418,13 @@ export default function AdminPage() {
                     placeholder="Preço atual * (ex: 47.99)"
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
-                    className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                    className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                   />
                   <input
                     placeholder="Preço antigo (opcional)"
                     value={originalPrice}
                     onChange={(e) => setOriginalPrice(e.target.value)}
-                    className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                    className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                   />
                 </div>
 
@@ -1420,7 +1433,7 @@ export default function AdminPage() {
                   placeholder="Descrição completa do jogo"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full rounded-md bg-[#002c2b] p-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="w-full rounded-md bg-[#071615] p-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
 
                 <label className="flex cursor-pointer items-center gap-2 text-xs font-semibold text-white/90">
@@ -1428,7 +1441,7 @@ export default function AdminPage() {
                     type="checkbox"
                     checked={featured}
                     onChange={(e) => setFeatured(e.target.checked)}
-                    className="size-4 accent-[#ffbc11]"
+                    className="size-4 accent-[#eab308]"
                   />
                   Destacar este jogo no carrossel da página principal
                 </label>
@@ -1437,7 +1450,7 @@ export default function AdminPage() {
 
             {/* 2. Imagem adaptada (16:9) */}
             <div className="border-t border-white/15 pt-5">
-              <h2 className="mb-3 text-lg font-bold text-[#ffbc11]">
+              <h2 className="mb-3 text-lg font-bold text-[#eab308]">
                 2. Capa do jogo (ajustada automaticamente em 16:9)
               </h2>
               <div className="grid gap-4 sm:grid-cols-[1fr_180px]">
@@ -1446,9 +1459,9 @@ export default function AdminPage() {
                     placeholder="URL da imagem (ex: /fortnite/02016.png)"
                     value={image}
                     onChange={(e) => setImage(e.target.value)}
-                    className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                    className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                   />
-                  <label className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-[#ffbc11]/60 bg-[#002c2b]/50 text-xs font-bold text-[#ffbc11] transition hover:bg-[#002c2b]">
+                  <label className="flex h-10 cursor-pointer items-center justify-center gap-2 rounded-md border border-dashed border-[#eab308]/60 bg-[#071615]/50 text-xs font-bold text-[#eab308] transition hover:bg-[#071615]">
                     <Upload size={15} />
                     Enviar imagem do computador
                     <input
@@ -1460,7 +1473,7 @@ export default function AdminPage() {
                     />
                   </label>
                 </div>
-                <div className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-md bg-[#002c2b] ring-1 ring-white/20">
+                <div className="flex aspect-video w-full items-center justify-center overflow-hidden rounded-md bg-[#071615] ring-1 ring-white/20">
                   {image ? (
                     <img
                       src={image}
@@ -1468,7 +1481,7 @@ export default function AdminPage() {
                       className="h-full w-full object-cover object-center"
                     />
                   ) : (
-                    <span className="px-2 text-center text-[11px] text-white/50">
+                    <span className="px-2 text-center text-[11px] text-white/90">
                       Nenhuma imagem selecionada
                     </span>
                   )}
@@ -1478,7 +1491,7 @@ export default function AdminPage() {
 
             {/* 3. Plataformas, Classificação Indicativa e Regiões */}
             <div className="border-t border-white/15 pt-5">
-              <h2 className="mb-3 text-lg font-bold text-[#ffbc11]">
+              <h2 className="mb-3 text-lg font-bold text-[#eab308]">
                 3. Plataformas, Classificação e Regiões
               </h2>
 
@@ -1493,8 +1506,8 @@ export default function AdminPage() {
                     onClick={() => togglePlatform(plat)}
                     className={`rounded-md px-3 py-1.5 text-xs font-semibold transition ${
                       selectedPlatforms.includes(plat)
-                        ? "bg-[#ffbc11] text-[#002c2b]"
-                        : "bg-[#002c2b] text-white/80 hover:text-white"
+                        ? "bg-[#eab308] text-[#071615]"
+                        : "bg-[#071615] text-white/80 hover:text-white"
                     }`}
                   >
                     {plat}
@@ -1506,7 +1519,7 @@ export default function AdminPage() {
                 <select
                   value={ageIndex}
                   onChange={(e) => setAgeIndex(Number(e.target.value))}
-                  className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 >
                   {AGE_RATINGS.map((r, idx) => (
                     <option key={r.age} value={idx}>
@@ -1518,21 +1531,66 @@ export default function AdminPage() {
                   placeholder="Descrição da classificação (ex: Violência)"
                   value={ageDesc}
                   onChange={(e) => setAgeDesc(e.target.value)}
-                  className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
               </div>
 
-              <input
-                placeholder="Regiões disponíveis"
-                value={regions}
-                onChange={(e) => setRegions(e.target.value)}
-                className="mt-3 h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
-              />
+              <div className="mt-3">
+                <p className="mb-2 text-xs font-semibold text-white/80">
+                  Regiões disponíveis (selecione Global para aparecer em todas):
+                </p>
+                <div className="mb-2 flex flex-wrap gap-1.5">
+                  {["Global", "Brasil", "Estados Unidos", "Europa", "Latam", "Ásia"].map(
+                    (reg) => {
+                      const active = regions
+                        .toLowerCase()
+                        .includes(reg.toLowerCase());
+                      return (
+                        <button
+                          key={reg}
+                          type="button"
+                          onClick={() => {
+                            if (reg === "Global") {
+                              setRegions("Global");
+                              return;
+                            }
+                            const current = regions
+                              .split(",")
+                              .map((r) => r.trim())
+                              .filter((r) => r && r.toLowerCase() !== "global");
+                            const next = current.some(
+                              (r) => r.toLowerCase() === reg.toLowerCase()
+                            )
+                              ? current.filter(
+                                  (r) => r.toLowerCase() !== reg.toLowerCase()
+                                )
+                              : [...current, reg];
+                            setRegions(next.length > 0 ? next.join(", ") : "Global");
+                          }}
+                          className={`rounded-md px-3 py-1 text-xs font-bold transition ${
+                            active
+                              ? "bg-[#eab308] text-[#071615]"
+                              : "bg-[#071615] text-white/85 hover:text-white"
+                          }`}
+                        >
+                          {reg}
+                        </button>
+                      );
+                    }
+                  )}
+                </div>
+                <input
+                  placeholder="Regiões disponíveis"
+                  value={regions}
+                  onChange={(e) => setRegions(e.target.value)}
+                  className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
+                />
+              </div>
             </div>
 
             {/* 4. Detalhes Técnicos */}
             <div className="border-t border-white/15 pt-5">
-              <h2 className="mb-3 text-lg font-bold text-[#ffbc11]">
+              <h2 className="mb-3 text-lg font-bold text-[#eab308]">
                 4. Detalhes técnicos
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -1540,38 +1598,38 @@ export default function AdminPage() {
                   placeholder="Desenvolvedor (ex: Team Cherry)"
                   value={developer}
                   onChange={(e) => setDeveloper(e.target.value)}
-                  className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
                 <input
                   placeholder="Publicadora"
                   value={publisher}
                   onChange={(e) => setPublisher(e.target.value)}
-                  className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
                 <input
                   placeholder="Data de lançamento (ex: 24/02/2026)"
                   value={releaseDate}
                   onChange={(e) => setReleaseDate(e.target.value)}
-                  className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
                 <input
                   placeholder="Gênero (ex: Metroidvania, Ação)"
                   value={genre}
                   onChange={(e) => setGenre(e.target.value)}
-                  className="h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
               </div>
               <input
                 placeholder="Idiomas disponíveis"
                 value={languages}
                 onChange={(e) => setLanguages(e.target.value)}
-                className="mt-3 h-11 w-full rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                className="mt-3 h-11 w-full rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
               />
             </div>
 
             {/* 5. Requisitos de Sistema */}
             <div className="border-t border-white/15 pt-5">
-              <h2 className="mb-3 text-lg font-bold text-[#ffbc11]">
+              <h2 className="mb-3 text-lg font-bold text-[#eab308]">
                 5. Requisitos de Sistema (um por linha)
               </h2>
               <div className="grid gap-3 sm:grid-cols-2">
@@ -1583,7 +1641,7 @@ export default function AdminPage() {
                     rows={4}
                     value={minReq}
                     onChange={(e) => setMinReq(e.target.value)}
-                    className="w-full rounded-md bg-[#002c2b] p-3 text-xs outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                    className="w-full rounded-md bg-[#071615] p-3 text-xs outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                   />
                 </div>
                 <div>
@@ -1594,7 +1652,7 @@ export default function AdminPage() {
                     rows={4}
                     value={recReq}
                     onChange={(e) => setRecReq(e.target.value)}
-                    className="w-full rounded-md bg-[#002c2b] p-3 text-xs outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                    className="w-full rounded-md bg-[#071615] p-3 text-xs outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                   />
                 </div>
               </div>
@@ -1603,10 +1661,10 @@ export default function AdminPage() {
             {/* 6. Produtos Relacionados */}
             {products.length > 0 && (
               <div className="border-t border-white/15 pt-5">
-                <h2 className="mb-2 text-lg font-bold text-[#ffbc11]">
+                <h2 className="mb-2 text-lg font-bold text-[#eab308]">
                   6. Produtos Relacionados ({relatedIds.length} selecionados)
                 </h2>
-                <div className="flex max-h-36 flex-wrap gap-2 overflow-y-auto rounded-md bg-[#002c2b]/60 p-3">
+                <div className="flex max-h-36 flex-wrap gap-2 overflow-y-auto rounded-md bg-[#071615]/60 p-3">
                   {products.map((p) => (
                     <button
                       key={p.id}
@@ -1614,8 +1672,8 @@ export default function AdminPage() {
                       onClick={() => toggleRelated(p.id)}
                       className={`rounded-full px-3 py-1 text-xs font-semibold transition ${
                         relatedIds.includes(p.id)
-                          ? "bg-[#ffbc11] text-[#002c2b]"
-                          : "bg-[#076461] text-white/85 hover:bg-[#0a837f]"
+                          ? "bg-[#eab308] text-[#071615]"
+                          : "bg-[#0f2927] text-white/85 hover:bg-[#0d3b37]"
                       }`}
                     >
                       {p.name}
@@ -1628,7 +1686,7 @@ export default function AdminPage() {
             <div className="flex gap-3">
               <button
                 type="submit"
-                className="flex h-12 flex-1 items-center justify-center gap-2 rounded-md bg-[#ffbc11] font-extrabold text-[#002c2b] transition hover:brightness-110"
+                className="flex h-12 flex-1 items-center justify-center gap-2 rounded-md bg-[#eab308] font-extrabold text-[#071615] transition hover:brightness-110"
               >
                 {editingId ? <Pencil size={18} /> : <Plus size={18} />}
                 {editingId ? "Salvar alterações" : "Cadastrar jogo completo"}
@@ -1637,7 +1695,7 @@ export default function AdminPage() {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="flex h-12 items-center justify-center gap-1.5 rounded-md bg-[#002c2b] px-4 text-sm font-bold text-white transition hover:bg-red-600"
+                  className="flex h-12 items-center justify-center gap-1.5 rounded-md bg-[#071615] px-4 text-sm font-bold text-white transition hover:bg-red-600"
                 >
                   <X size={16} /> Cancelar
                 </button>
@@ -1647,8 +1705,8 @@ export default function AdminPage() {
 
           {/* Right column: Categories Manager + Catalog List */}
           <div className="space-y-6">
-            <div className="rounded-xl bg-[#076461] p-6 shadow-xl">
-              <h2 className="mb-3 text-xl font-bold text-[#ffbc11]">
+            <div className="rounded-xl bg-[#0f2927] p-6 shadow-xl">
+              <h2 className="mb-3 text-xl font-bold text-[#eab308]">
                 Gerenciar Categorias ({categories.length})
               </h2>
               <div className="flex gap-2">
@@ -1663,7 +1721,7 @@ export default function AdminPage() {
                       setNewCategoryName("");
                     }
                   }}
-                  className="h-10 flex-1 rounded-md bg-[#002c2b] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                  className="h-10 flex-1 rounded-md bg-[#071615] px-3 text-sm outline-none ring-1 ring-white/10 focus:ring-[#eab308]"
                 />
                 <button
                   type="button"
@@ -1671,7 +1729,7 @@ export default function AdminPage() {
                     addCategory(newCategoryName);
                     setNewCategoryName("");
                   }}
-                  className="flex h-10 items-center gap-1 rounded-md bg-[#ffbc11] px-4 text-xs font-extrabold text-[#002c2b] transition hover:brightness-110"
+                  className="flex h-10 items-center gap-1 rounded-md bg-[#eab308] px-4 text-xs font-extrabold text-[#071615] transition hover:brightness-110"
                 >
                   <Plus size={15} /> Criar
                 </button>
@@ -1680,7 +1738,7 @@ export default function AdminPage() {
                 {categories.map((cat) => (
                   <span
                     key={cat}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#002c2b] px-3 py-1 text-xs font-bold text-white"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#071615] px-3 py-1 text-xs font-bold text-white"
                   >
                     {cat}
                     {categories.length > 1 && (
@@ -1688,7 +1746,7 @@ export default function AdminPage() {
                         type="button"
                         onClick={() => deleteCategory(cat)}
                         aria-label={`Remover categoria ${cat}`}
-                        className="text-white/60 transition hover:text-red-400"
+                        className="text-white/80 transition hover:text-red-400"
                       >
                         <X size={13} />
                       </button>
@@ -1698,7 +1756,7 @@ export default function AdminPage() {
               </div>
             </div>
 
-            <div className="h-fit rounded-xl bg-[#076461] p-6 shadow-xl">
+            <div className="h-fit rounded-xl bg-[#0f2927] p-6 shadow-xl">
               <h2 className="mb-4 text-xl font-bold">
                 Jogos cadastrados ({products.length})
               </h2>
@@ -1706,7 +1764,7 @@ export default function AdminPage() {
               {products.map((product) => (
                 <div
                   key={product.id}
-                  className="flex items-center gap-4 rounded-lg bg-[#002c2b] p-3"
+                  className="flex items-center gap-4 rounded-lg bg-[#071615] p-3"
                 >
                   <div className="aspect-video w-24 shrink-0 overflow-hidden rounded bg-black/30">
                     <img
@@ -1717,10 +1775,10 @@ export default function AdminPage() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-bold">{product.name}</p>
-                    <p className="text-xs text-white/60">
+                    <p className="text-xs text-white/80">
                       {product.productType === "servico" ? "Serviço" : "Jogo"} •{" "}
                       {product.category} •{" "}
-                      <span className="font-bold text-[#ffbc11]">
+                      <span className="font-bold text-[#eab308]">
                         {formatPrice(product.price)}
                       </span>
                     </p>
@@ -1729,7 +1787,7 @@ export default function AdminPage() {
                     type="button"
                     onClick={() => handleStartEdit(product)}
                     aria-label={`Editar ${product.name}`}
-                    className="grid size-9 place-items-center rounded-md bg-white/10 text-[#ffbc11] transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+                    className="grid size-9 place-items-center rounded-md bg-white/10 text-[#eab308] transition hover:bg-[#eab308] hover:text-[#071615]"
                   >
                     <Pencil size={16} />
                   </button>

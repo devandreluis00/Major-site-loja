@@ -32,24 +32,24 @@ const PILLARS = [
 
 export default function SobrePage() {
   return (
-    <main className="flex min-h-screen flex-col bg-[#002c2b] text-white">
+    <main className="flex min-h-screen flex-col bg-[#071615] text-white">
       <Header />
 
       <section className="mx-auto w-full max-w-[1040px] flex-1 px-4 py-12">
         <div className="mb-10 flex items-center gap-3">
-          <Gamepad2 size={36} className="text-[#ffbc11]" />
+          <Gamepad2 size={36} className="text-[#eab308]" />
           <div>
             <h1 className="text-3xl font-extrabold">Sobre a Mejor</h1>
-            <p className="text-sm text-white/75">
+            <p className="text-sm text-white/90">
               Sua loja brasileira de jogos digitais, moedas e gift cards.
             </p>
           </div>
         </div>
 
-        <div className="mb-8 rounded-xl bg-[#076461] p-6 shadow-xl sm:p-8">
-          <h2 className="text-xl font-bold text-[#ffbc11]">Nossa História e Missão</h2>
+        <div className="mb-8 rounded-xl bg-[#0f2927] p-6 shadow-xl sm:p-8">
+          <h2 className="text-xl font-bold text-[#eab308]">Nossa História e Missão</h2>
           <p className="mt-3 leading-relaxed text-white/90">
-            A <strong className="text-[#ffbc11]">MEJOR Games</strong> nasceu da paixão por videogames
+            A <strong className="text-[#eab308]">MEJOR Games</strong> nasceu da paixão por videogames
             e do desejo de oferecer uma experiência de compra rápida, transparente e acessível para
             jogadores de todo o Brasil. Reunimos em um só lugar os principais lançamentos, clássicos
             indispensáveis, moedas in-game e gift cards para PC, PlayStation, Xbox e Nintendo.
@@ -61,32 +61,32 @@ export default function SobrePage() {
           </p>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            <div className="rounded-lg bg-[#002c2b]/70 p-4 text-center">
-              <p className="text-2xl font-extrabold text-[#ffbc11]">+500</p>
-              <p className="mt-1 text-xs text-white/75">Títulos, DLCs e Gift Cards</p>
+            <div className="rounded-lg bg-[#071615]/70 p-4 text-center">
+              <p className="text-2xl font-extrabold text-[#eab308]">+500</p>
+              <p className="mt-1 text-xs text-white/90">Títulos, DLCs e Gift Cards</p>
             </div>
-            <div className="rounded-lg bg-[#002c2b]/70 p-4 text-center">
-              <p className="text-2xl font-extrabold text-[#ffbc11]">100%</p>
-              <p className="mt-1 text-xs text-white/75">Chaves Oficiais e Verificadas</p>
+            <div className="rounded-lg bg-[#071615]/70 p-4 text-center">
+              <p className="text-2xl font-extrabold text-[#eab308]">100%</p>
+              <p className="mt-1 text-xs text-white/90">Chaves Oficiais e Verificadas</p>
             </div>
-            <div className="rounded-lg bg-[#002c2b]/70 p-4 text-center">
-              <p className="text-2xl font-extrabold text-[#ffbc11]">24/7</p>
-              <p className="mt-1 text-xs text-white/75">Entrega Digital Automatizada</p>
+            <div className="rounded-lg bg-[#071615]/70 p-4 text-center">
+              <p className="text-2xl font-extrabold text-[#eab308]">24/7</p>
+              <p className="mt-1 text-xs text-white/90">Entrega Digital Automatizada</p>
             </div>
           </div>
         </div>
 
-        <h2 className="mb-4 text-xl font-bold text-[#ffbc11]">Por que escolher a MEJOR?</h2>
+        <h2 className="mb-4 text-xl font-bold text-[#eab308]">Por que escolher a MEJOR?</h2>
         <div className="grid gap-5 sm:grid-cols-2">
           {PILLARS.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="rounded-xl bg-[#076461] p-6 shadow-xl transition hover:ring-1 hover:ring-[#ffbc11]/50"
+                className="rounded-xl bg-[#0f2927] p-6 shadow-xl transition hover:ring-1 hover:ring-[#eab308]/50"
               >
                 <div className="mb-3 flex items-center gap-3">
-                  <span className="grid size-10 place-items-center rounded-lg bg-[#002c2b] text-[#ffbc11]">
+                  <span className="grid size-10 place-items-center rounded-lg bg-[#071615] text-[#eab308]">
                     <Icon size={20} />
                   </span>
                   <h3 className="text-lg font-bold">{item.title}</h3>
@@ -97,9 +97,9 @@ export default function SobrePage() {
           })}
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-xl border border-[#ffbc11]/30 bg-[#076461] p-6 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-xl border border-[#eab308]/30 bg-[#0f2927] p-6 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
-            <Globe size={24} className="mt-0.5 shrink-0 text-[#ffbc11]" />
+            <Globe size={24} className="mt-0.5 shrink-0 text-[#eab308]" />
             <div>
               <h3 className="font-bold text-white">Pronto para sua próxima aventura?</h3>
               <p className="text-sm text-white/80">
@@ -110,13 +110,13 @@ export default function SobrePage() {
           <div className="flex flex-wrap gap-3">
             <Link
               href="/produtos"
-              className="rounded-md bg-[#ffbc11] px-5 py-2.5 text-sm font-extrabold text-[#002c2b] transition hover:brightness-110"
+              className="rounded-md bg-[#eab308] px-5 py-2.5 text-sm font-extrabold text-[#071615] transition hover:brightness-110"
             >
               Ver catálogo
             </Link>
             <Link
               href="/suporte"
-              className="rounded-md border border-white/25 px-5 py-2.5 text-sm font-bold text-white transition hover:border-[#ffbc11] hover:text-[#ffbc11]"
+              className="rounded-md border border-white/25 px-5 py-2.5 text-sm font-bold text-white transition hover:border-[#eab308] hover:text-[#eab308]"
             >
               Falar com suporte
             </Link>

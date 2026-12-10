@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
+import { ArrowLeft, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react";
 import toast from "react-hot-toast";
 import { useStore } from "@/context/StoreContext";
 
@@ -25,45 +25,53 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#002c2b] text-white">
-      <section className="mx-auto max-w-[1360px] px-4 py-14">
+    <main className="min-h-screen bg-[#071615] text-white">
+      <section className="mx-auto max-w-[1360px] px-4 py-10 sm:py-14">
+        <div className="mx-auto mb-4 max-w-[680px]">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-md bg-[#0f2927] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#eab308] hover:text-[#071615]"
+          >
+            <ArrowLeft size={16} /> Voltar para a página inicial
+          </Link>
+        </div>
         <form
           onSubmit={handleSubmit}
-          className="mx-auto max-w-[680px] rounded-xl bg-[#076461] px-6 py-10 shadow-2xl sm:px-12"
+          className="mx-auto max-w-[680px] rounded-xl bg-[#0f2927] px-6 py-10 shadow-2xl sm:px-12"
         >
           <Link href="/" className="mb-8 flex items-center justify-center gap-2">
             <img src="/fortnite/f91ff.png" alt="Mejor" className="size-14 object-contain" />
-            <span className="text-4xl font-extrabold tracking-wider text-[#ffbc11] sm:text-5xl">
+            <span className="text-4xl font-extrabold tracking-wider text-[#eab308] sm:text-5xl">
               MEJOR
             </span>
           </Link>
 
           <h1 className="mb-8 text-center text-3xl font-bold">Entre na Mejor</h1>
 
-          <label className="mb-5 flex h-14 items-center rounded-md bg-[#002c2b] px-4 ring-1 ring-white/10 focus-within:ring-[#ffbc11]">
-            <Mail className="mr-3 text-white/60" size={20} />
+          <label className="mb-5 flex h-14 items-center rounded-md bg-[#071615] px-4 ring-1 ring-white/10 focus-within:ring-[#eab308]">
+            <Mail className="mr-3 text-white/80" size={20} />
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Endereço de e-mail"
-              className="w-full bg-transparent outline-none placeholder:text-white/60"
+              className="w-full bg-transparent outline-none placeholder:text-white/80"
             />
           </label>
 
-          <label className="mb-6 flex h-14 items-center rounded-md bg-[#002c2b] px-4 ring-1 ring-white/10 focus-within:ring-[#ffbc11]">
-            <LockKeyhole className="mr-3 text-white/60" size={20} />
+          <label className="mb-6 flex h-14 items-center rounded-md bg-[#071615] px-4 ring-1 ring-white/10 focus-within:ring-[#eab308]">
+            <LockKeyhole className="mr-3 text-white/80" size={20} />
             <input
               type={showPassword ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Senha"
-              className="w-full bg-transparent outline-none placeholder:text-white/60"
+              className="w-full bg-transparent outline-none placeholder:text-white/80"
             />
             <button
               type="button"
               onClick={() => setShowPassword((show) => !show)}
-              className="text-white/70 hover:text-[#ffbc11]"
+              className="text-white/85 hover:text-[#eab308]"
               aria-label="Mostrar ou ocultar senha"
             >
               {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
@@ -72,14 +80,14 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            className="h-14 w-full rounded-md bg-[#002c2b] text-lg font-bold transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+            className="h-14 w-full rounded-md bg-[#071615] text-lg font-bold transition hover:bg-[#eab308] hover:text-[#071615]"
           >
             Continuar
           </button>
 
           <p className="mt-5 text-center text-sm text-white/80">
             Não tem uma conta?{" "}
-            <Link href="/registrar" className="font-bold text-[#ffbc11] underline">
+            <Link href="/registrar" className="font-bold text-[#eab308] underline">
               Criar conta
             </Link>
           </p>

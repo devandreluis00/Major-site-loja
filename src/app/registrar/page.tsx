@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import toast from "react-hot-toast";
 import { useStore } from "@/context/StoreContext";
 import { DatePicker } from "@/app/components/ui/DatePicker";
@@ -88,11 +89,19 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#002c2b] text-white">
-      <section className="mx-auto max-w-[1360px] px-4 py-12">
+    <main className="min-h-screen bg-[#071615] text-white">
+      <section className="mx-auto max-w-[1360px] px-4 py-10 sm:py-12">
+        <div className="mx-auto mb-4 max-w-[680px]">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-md bg-[#0f2927] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#eab308] hover:text-[#071615]"
+          >
+            <ArrowLeft size={16} /> Voltar para a página inicial
+          </Link>
+        </div>
         <form
           onSubmit={handleSubmit}
-          className="mx-auto max-w-[680px] rounded-xl bg-[#076461] px-6 py-10 shadow-2xl sm:px-12"
+          className="mx-auto max-w-[680px] rounded-xl bg-[#0f2927] px-6 py-10 shadow-2xl sm:px-12"
         >
           <Link href="/" className="mb-6 flex items-center justify-center gap-2">
             <img
@@ -100,7 +109,7 @@ export default function RegisterPage() {
               alt="Mejor"
               className="size-14 object-contain"
             />
-            <span className="text-4xl font-extrabold tracking-wider text-[#ffbc11] sm:text-5xl">
+            <span className="text-4xl font-extrabold tracking-wider text-[#eab308] sm:text-5xl">
               MEJOR
             </span>
           </Link>
@@ -113,7 +122,7 @@ export default function RegisterPage() {
               placeholder="Nome e sobrenome"
               value={form.fullName}
               onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-              className="h-14 w-full rounded-md bg-[#002c2b] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/60 focus:ring-[#ffbc11]"
+              className="h-14 w-full rounded-md bg-[#071615] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/80 focus:ring-[#eab308]"
             />
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -132,7 +141,7 @@ export default function RegisterPage() {
                   setForm({ ...form, cpf: formatCPF(e.target.value) })
                 }
                 maxLength={14}
-                className="h-14 w-full rounded-md bg-[#002c2b] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/60 focus:ring-[#ffbc11]"
+                className="h-14 w-full rounded-md bg-[#071615] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/80 focus:ring-[#eab308]"
               />
             </div>
 
@@ -145,7 +154,7 @@ export default function RegisterPage() {
                 setForm({ ...form, phone: formatPhone(e.target.value) })
               }
               maxLength={15}
-              className="h-14 w-full rounded-md bg-[#002c2b] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/60 focus:ring-[#ffbc11]"
+              className="h-14 w-full rounded-md bg-[#071615] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/80 focus:ring-[#eab308]"
             />
 
             <input
@@ -153,7 +162,7 @@ export default function RegisterPage() {
               placeholder="Endereço de e-mail"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="h-14 w-full rounded-md bg-[#002c2b] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/60 focus:ring-[#ffbc11]"
+              className="h-14 w-full rounded-md bg-[#071615] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/80 focus:ring-[#eab308]"
             />
 
             <input
@@ -163,7 +172,7 @@ export default function RegisterPage() {
               onChange={(e) =>
                 setForm({ ...form, confirmEmail: e.target.value })
               }
-              className="h-14 w-full rounded-md bg-[#002c2b] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/60 focus:ring-[#ffbc11]"
+              className="h-14 w-full rounded-md bg-[#071615] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/80 focus:ring-[#eab308]"
             />
 
             <input
@@ -171,20 +180,20 @@ export default function RegisterPage() {
               placeholder="Senha"
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className="h-14 w-full rounded-md bg-[#002c2b] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/60 focus:ring-[#ffbc11]"
+              className="h-14 w-full rounded-md bg-[#071615] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/80 focus:ring-[#eab308]"
             />
           </div>
 
           <button
             type="submit"
-            className="mt-8 h-14 w-full rounded-md bg-[#002c2b] text-lg font-bold transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+            className="mt-8 h-14 w-full rounded-md bg-[#071615] text-lg font-bold transition hover:bg-[#eab308] hover:text-[#071615]"
           >
             Criar conta
           </button>
 
           <p className="mt-5 text-center text-sm text-white/80">
             Já possui conta?{" "}
-            <Link href="/login" className="font-bold text-[#ffbc11] underline">
+            <Link href="/login" className="font-bold text-[#eab308] underline">
               Entrar
             </Link>
           </p>

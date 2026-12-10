@@ -63,16 +63,16 @@ export default function PixPaymentPage() {
 
   if (!pending) {
     return (
-      <main className="flex min-h-screen flex-col bg-[#002c2b] text-white">
+      <main className="flex min-h-screen flex-col bg-[#071615] text-white">
         <Header />
         <section className="mx-auto flex max-w-lg flex-1 flex-col items-center justify-center px-4 py-20 text-center">
-          <QrCode size={48} className="text-[#ffbc11]" />
+          <QrCode size={48} className="text-[#eab308]" />
           <h1 className="mt-4 text-2xl font-extrabold">
             Nenhum pagamento Pix pendente
           </h1>
           <Link
             href="/carrinho"
-            className="mt-6 rounded-md bg-[#ffbc11] px-6 py-3 font-bold text-[#002c2b]"
+            className="mt-6 rounded-md bg-[#eab308] px-6 py-3 font-bold text-[#071615]"
           >
             Voltar ao carrinho
           </Link>
@@ -116,38 +116,38 @@ export default function PixPaymentPage() {
   };
 
   return (
-    <main className="flex min-h-screen flex-col bg-[#002c2b] text-white">
+    <main className="flex min-h-screen flex-col bg-[#071615] text-white">
       <Header />
 
       <section className="mx-auto w-full max-w-[760px] flex-1 px-4 py-10">
         <Link
           href="/carrinho"
-          className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white/75 hover:text-[#ffbc11]"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white/90 hover:text-[#eab308]"
         >
           <ArrowLeft size={16} /> Voltar ao carrinho
         </Link>
 
-        <div className="rounded-2xl bg-[#076461] p-6 shadow-2xl sm:p-8">
+        <div className="rounded-2xl bg-[#0f2927] p-6 shadow-2xl sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-5">
             <div className="flex items-center gap-3">
-              <div className="grid size-12 place-items-center rounded-xl bg-[#002c2b] text-[#4ade80]">
+              <div className="grid size-12 place-items-center rounded-xl bg-[#071615] text-[#4ade80]">
                 <QrCode size={26} />
               </div>
               <div>
                 <h1 className="text-2xl font-extrabold">Pagamento via Pix</h1>
-                <p className="text-xs text-white/75">
+                <p className="text-xs text-white/90">
                   Gerado para {pending.billing.fullName} (CPF: {pending.billing.cpf})
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-1.5 rounded-full bg-[#002c2b] px-3 py-1.5 text-xs font-bold text-[#ffbc11]">
+            <div className="flex items-center gap-1.5 rounded-full bg-[#071615] px-3 py-1.5 text-xs font-bold text-[#eab308]">
               <Clock size={14} /> Expira em {minutes}:{seconds}
             </div>
           </div>
 
           <div className="mt-6 grid gap-6 md:grid-cols-[220px_1fr] md:items-center">
             {/* QR Code visual */}
-            <div className="mx-auto flex size-52 flex-col items-center justify-center rounded-xl bg-white p-4 text-[#002c2b] shadow-lg">
+            <div className="mx-auto flex size-52 flex-col items-center justify-center rounded-xl bg-white p-4 text-[#071615] shadow-lg">
               <QrCode size={148} strokeWidth={1.6} />
               <span className="mt-1 text-[10px] font-extrabold uppercase tracking-wider">
                 Escaneie no app do banco
@@ -156,13 +156,13 @@ export default function PixPaymentPage() {
 
             <div className="space-y-4">
               <div>
-                <p className="text-xs uppercase tracking-wider text-white/70">
+                <p className="text-xs uppercase tracking-wider text-white/85">
                   Valor exato a pagar
                 </p>
-                <p className="text-3xl font-extrabold text-[#ffbc11]">
+                <p className="text-3xl font-extrabold text-[#eab308]">
                   {formatPrice(pending.total)}
                 </p>
-                <p className="mt-1 text-xs text-white/75">
+                <p className="mt-1 text-xs text-white/90">
                   Entrega: {pending.shippingName} (
                   {pending.shippingCost === 0
                     ? "Grátis"
@@ -175,7 +175,7 @@ export default function PixPaymentPage() {
                 <p className="mb-1.5 text-xs font-bold text-white/85">
                   Pix Copia e Cola:
                 </p>
-                <div className="flex items-center gap-2 rounded-lg bg-[#002c2b] p-3">
+                <div className="flex items-center gap-2 rounded-lg bg-[#071615] p-3">
                   <code className="flex-1 break-all font-mono text-[11px] text-white/85">
                     {pixCode}
                   </code>
@@ -185,7 +185,7 @@ export default function PixPaymentPage() {
                       navigator.clipboard?.writeText(pixCode);
                       toast.success("Código Pix copiado!");
                     }}
-                    className="grid size-9 shrink-0 place-items-center rounded-md bg-[#ffbc11] text-[#002c2b] transition hover:brightness-110"
+                    className="grid size-9 shrink-0 place-items-center rounded-md bg-[#eab308] text-[#071615] transition hover:brightness-110"
                     aria-label="Copiar código Pix"
                   >
                     <Copy size={16} />
@@ -197,7 +197,7 @@ export default function PixPaymentPage() {
                 type="button"
                 disabled={confirming}
                 onClick={handleConfirmPix}
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#4ade80] text-sm font-extrabold text-[#002c2b] transition hover:brightness-110 disabled:opacity-60"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#4ade80] text-sm font-extrabold text-[#071615] transition hover:brightness-110 disabled:opacity-60"
               >
                 <CheckCircle2 size={18} />
                 {confirming
@@ -205,7 +205,7 @@ export default function PixPaymentPage() {
                   : "Já paguei — Confirmar pedido"}
               </button>
 
-              <p className="flex items-center gap-1.5 text-[11px] text-white/65">
+              <p className="flex items-center gap-1.5 text-[11px] text-white/85">
                 <ShieldCheck size={14} className="text-[#4ade80]" />
                 Ambiente seguro. NF-e vinculada ao CPF {pending.billing.cpf}.
               </p>
