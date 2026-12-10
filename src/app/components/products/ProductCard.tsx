@@ -18,27 +18,27 @@ export function ProductCard({ product }: ProductCardProps) {
         <img
           src={product.image}
           alt={product.name}
-          className="h-44 w-full object-cover transition duration-300 group-hover:scale-105 md:h-56"
+          className="h-32 w-full object-cover transition duration-300 group-hover:scale-105 sm:h-44 md:h-56"
         />
         {product.originalPrice && product.originalPrice > product.price && (
-          <span className="absolute left-2.5 top-2.5 rounded bg-[#16a34a] px-2 py-0.5 text-xs font-bold text-white shadow">
+          <span className="absolute left-2 top-2 rounded bg-[#16a34a] px-1.5 py-0.5 text-[10px] font-bold text-white shadow sm:left-2.5 sm:top-2.5 sm:px-2 sm:text-xs">
             -{Math.round((1 - product.price / product.originalPrice) * 100)}%
           </span>
         )}
       </Link>
 
-      <div className="flex flex-1 items-center justify-between gap-2 bg-[#076461] px-3.5 py-3">
+      <div className="flex flex-1 items-center justify-between gap-2 bg-[#076461] px-2.5 py-2.5 sm:px-3.5 sm:py-3">
         <Link href={`/produtos/${product.slug}`} className="min-w-0 flex-1">
-          <h3 className="truncate text-sm font-bold text-white group-hover:text-[#ffbc11] md:text-base">
+          <h3 className="truncate text-xs font-bold text-white group-hover:text-[#ffbc11] sm:text-sm md:text-base">
             {product.name}
           </h3>
-          <div className="mt-0.5 flex items-center gap-2">
+          <div className="mt-0.5 flex flex-wrap items-center gap-1.5 sm:gap-2">
             {product.originalPrice && (
-              <span className="text-xs text-white/55 line-through">
+              <span className="text-[10px] text-white/55 line-through sm:text-xs">
                 {formatPrice(product.originalPrice)}
               </span>
             )}
-            <span className="text-sm font-extrabold text-[#ffbc11] md:text-base">
+            <span className="text-xs font-extrabold text-[#ffbc11] sm:text-sm md:text-base">
               {formatPrice(product.price)}
             </span>
           </div>
@@ -48,9 +48,9 @@ export function ProductCard({ product }: ProductCardProps) {
           type="button"
           onClick={() => addToCart(product)}
           aria-label={`Adicionar ${product.name} ao carrinho`}
-          className="grid size-9 shrink-0 place-items-center rounded-md bg-[#002c2b] text-[#ffbc11] transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+          className="grid size-8 shrink-0 place-items-center rounded-md bg-[#002c2b] text-[#ffbc11] transition hover:bg-[#ffbc11] hover:text-[#002c2b] sm:size-9"
         >
-          <ShoppingCart size={17} />
+          <ShoppingCart size={15} className="sm:size-[17px]" />
         </button>
       </div>
     </article>

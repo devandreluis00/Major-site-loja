@@ -5,6 +5,48 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { useStore } from "@/context/StoreContext";
+import { DatePicker } from "@/app/components/ui/DatePicker";
+
+function formatCPF(value: string) {
+  const digits = value.replace(/\D/g, "").slice(0, 11);
+  return digits
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+}
+
+function isValidCPF(value: string): boolean {
+  const cpf = value.replace(/\D/g, "");
+  if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+
+  let sum = 0;
+  for (let i = 0; i < 9; i++) {
+    sum += parseInt(cpf.charAt(i), 10) * (10 - i);
+  }
+  let remainder = (sum * 10) % 11;
+  if (remainder === 10 || remainder === 11) remainder = 0;
+  if (remainder !== parseInt(cpf.charAt(9), 10)) return false;
+
+  sum = 0;
+  for (let i = 0; i < 10; i++) {
+    sum += parseInt(cpf.charAt(i), 10) * (11 - i);
+  }
+  remainder = (sum * 10) % 11;
+  if (remainder === 10 || remainder === 11) remainder = 0;
+  return remainder === parseInt(cpf.charAt(10), 10);
+}
+
+function formatPhone(value: string) {
+  const digits = value.replace(/\D/g, "").slice(0, 11);
+  if (digits.length <= 10) {
+    return digits
+      .replace(/(\d{2})(\d)/, "($1) $2")
+      .replace(/(\d{4})(\d)/, "$1-$2");
+  }
+  return digits
+    .replace(/(\d{2})(\d)/, "($1) $2")
+    .replace(/(\d{5})(\d)/, "$1-$2");
+}
 
 export default function RegisterPage() {
   const [form, setForm] = useState({
@@ -15,31 +57,34 @@ export default function RegisterPage() {
     email: "",
     confirmEmail: "",
     password: "",
-    isAdmin: false,
   });
 
   const { register } = useStore();
   const router = useRouter();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.fullName.trim() || !form.email.trim() || !form.password.trim()) {
       toast.error("Preencha nome, e-mail e senha.");
+      return;
+    }
+    if (form.cpf && !isValidCPF(form.cpf)) {
+      toast.error("CPF inválido. Verifique os números digitados.");
       return;
     }
     if (form.email !== form.confirmEmail) {
       toast.error("Os endereços de e-mail não coincidem.");
       return;
     }
-    register({
+    const ok = await register({
       fullName: form.fullName,
       birthDate: form.birthDate,
       cpf: form.cpf,
       phone: form.phone,
       email: form.email,
-      isAdmin: form.isAdmin,
+      password: form.password,
     });
-    router.push("/perfil");
+    if (ok) router.push("/perfil");
   };
 
   return (
@@ -50,7 +95,11 @@ export default function RegisterPage() {
           className="mx-auto max-w-[680px] rounded-xl bg-[#076461] px-6 py-10 shadow-2xl sm:px-12"
         >
           <Link href="/" className="mb-6 flex items-center justify-center gap-2">
-            <img src="/fortnite/f91ff.png" alt="Mejor" className="size-14 object-contain" />
+            <img
+              src="/fortnite/f91ff.png"
+              alt="Mejor"
+              className="size-14 object-contain"
+            />
             <span className="text-4xl font-extrabold tracking-wider text-[#ffbc11] sm:text-5xl">
               MEJOR
             </span>
@@ -66,28 +115,39 @@ export default function RegisterPage() {
               onChange={(e) => setForm({ ...form, fullName: e.target.value })}
               className="h-14 w-full rounded-md bg-[#002c2b] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/60 focus:ring-[#ffbc11]"
             />
+
             <div className="grid gap-4 sm:grid-cols-2">
-              <input
-                type="date"
+              <DatePicker
                 value={form.birthDate}
-                onChange={(e) => setForm({ ...form, birthDate: e.target.value })}
-                className="h-14 w-full rounded-md bg-[#002c2b] px-4 text-white outline-none ring-1 ring-white/10 focus:ring-[#ffbc11]"
+                onChange={(birthDate) => setForm({ ...form, birthDate })}
+                placeholder="Data de nascimento"
               />
+
               <input
                 type="text"
-                placeholder="CPF"
+                inputMode="numeric"
+                placeholder="CPF (000.000.000-00)"
                 value={form.cpf}
-                onChange={(e) => setForm({ ...form, cpf: e.target.value })}
+                onChange={(e) =>
+                  setForm({ ...form, cpf: formatCPF(e.target.value) })
+                }
+                maxLength={14}
                 className="h-14 w-full rounded-md bg-[#002c2b] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/60 focus:ring-[#ffbc11]"
               />
             </div>
+
             <input
               type="tel"
-              placeholder="Telefone"
+              inputMode="numeric"
+              placeholder="Telefone ((00) 00000-0000)"
               value={form.phone}
-              onChange={(e) => setForm({ ...form, phone: e.target.value })}
+              onChange={(e) =>
+                setForm({ ...form, phone: formatPhone(e.target.value) })
+              }
+              maxLength={15}
               className="h-14 w-full rounded-md bg-[#002c2b] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/60 focus:ring-[#ffbc11]"
             />
+
             <input
               type="email"
               placeholder="Endereço de e-mail"
@@ -95,13 +155,17 @@ export default function RegisterPage() {
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               className="h-14 w-full rounded-md bg-[#002c2b] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/60 focus:ring-[#ffbc11]"
             />
+
             <input
               type="email"
               placeholder="Confirmar endereço de e-mail"
               value={form.confirmEmail}
-              onChange={(e) => setForm({ ...form, confirmEmail: e.target.value })}
+              onChange={(e) =>
+                setForm({ ...form, confirmEmail: e.target.value })
+              }
               className="h-14 w-full rounded-md bg-[#002c2b] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/60 focus:ring-[#ffbc11]"
             />
+
             <input
               type="password"
               placeholder="Senha"
@@ -109,23 +173,6 @@ export default function RegisterPage() {
               onChange={(e) => setForm({ ...form, password: e.target.value })}
               className="h-14 w-full rounded-md bg-[#002c2b] px-4 text-white outline-none ring-1 ring-white/10 placeholder:text-white/60 focus:ring-[#ffbc11]"
             />
-
-            <label className="flex cursor-pointer items-center gap-3 rounded-md bg-[#002c2b]/70 px-4 py-3.5 ring-1 ring-white/10 transition hover:ring-[#ffbc11]/50">
-              <input
-                type="checkbox"
-                checked={form.isAdmin}
-                onChange={(e) => setForm({ ...form, isAdmin: e.target.checked })}
-                className="size-4 accent-[#ffbc11]"
-              />
-              <div>
-                <p className="text-sm font-bold text-white">
-                  Criar como perfil Administrador
-                </p>
-                <p className="text-xs text-white/65">
-                  Libera acesso ao painel de gerenciamento de jogos dentro do perfil.
-                </p>
-              </div>
-            </label>
           </div>
 
           <button

@@ -26,26 +26,26 @@ export function Footer() {
         <div>
           <h3 className="font-bold text-[#ffbc11]">Deixe-nos ajudar você</h3>
           <ul className="mt-3 space-y-2 text-sm text-white/85">
-            <li><Link href="/perfil" className="hover:text-[#ffbc11]">Suporte</Link></li>
-            <li><Link href="/carrinho" className="hover:text-[#ffbc11]">Formas de pagamento</Link></li>
-            <li><Link href="/vbucks" className="hover:text-[#ffbc11]">Moedas & Gift Cards</Link></li>
+            <li><Link href="/suporte" className="hover:text-[#ffbc11]">Suporte</Link></li>
+            <li><Link href="/formas-de-pagamento" className="hover:text-[#ffbc11]">Formas de pagamento</Link></li>
+            <li><Link href="/moedas" className="hover:text-[#ffbc11]">Moedas & Gift Cards</Link></li>
           </ul>
         </div>
 
         <div>
           <h3 className="font-bold text-[#ffbc11]">Conheça-nos</h3>
           <ul className="mt-3 space-y-2 text-sm text-white/85">
-            <li><Link href="/produtos" className="hover:text-[#ffbc11]">Sobre a Mejor</Link></li>
-            <li><Link href="/produtos" className="hover:text-[#ffbc11]">Acessibilidade</Link></li>
-            <li><Link href="/admin" className="hover:text-[#ffbc11]">Área Administrativa</Link></li>
+            <li><Link href="/sobre" className="hover:text-[#ffbc11]">Sobre a Mejor</Link></li>
+            <li><Link href="/acessibilidade" className="hover:text-[#ffbc11]">Acessibilidade</Link></li>
+            <li><Link href="/suporte" className="hover:text-[#ffbc11]">Central de Suporte</Link></li>
           </ul>
         </div>
 
         <div>
           <h3 className="font-bold text-[#ffbc11]">Termos</h3>
           <ul className="mt-3 space-y-2 text-sm text-white/85">
-            <li><Link href="/" className="hover:text-[#ffbc11]">Termos de uso</Link></li>
-            <li><Link href="/" className="hover:text-[#ffbc11]">Segurança e privacidade</Link></li>
+            <li><Link href="/termos" className="hover:text-[#ffbc11]">Termos de uso</Link></li>
+            <li><Link href="/seguranca" className="hover:text-[#ffbc11]">Segurança e privacidade</Link></li>
           </ul>
         </div>
       </div>

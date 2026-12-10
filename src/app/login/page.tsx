@@ -14,14 +14,14 @@ export default function LoginPage() {
   const { login } = useStore();
   const router = useRouter();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim() || !password.trim()) {
       toast.error("Preencha seu e-mail e senha.");
       return;
     }
-    login(email.trim());
-    router.push("/perfil");
+    const ok = await login(email.trim(), password);
+    if (ok) router.push("/perfil");
   };
 
   return (
@@ -91,8 +91,8 @@ export default function LoginPage() {
             <button
               type="button"
               aria-label="Entrar com Google"
-              onClick={() => {
-                login("google.user@gmail.com", "Usuário Google");
+              onClick={async () => {
+                await login("google.user@gmail.com", undefined, "Usuário Google");
                 router.push("/perfil");
               }}
               className="grid h-14 w-24 place-items-center rounded-md bg-white transition hover:scale-105"
@@ -120,8 +120,8 @@ export default function LoginPage() {
             <button
               type="button"
               aria-label="Entrar com Steam"
-              onClick={() => {
-                login("steam.user@steampowered.com", "Gamer Steam");
+              onClick={async () => {
+                await login("steam.user@steampowered.com", undefined, "Gamer Steam");
                 router.push("/perfil");
               }}
               className="grid h-14 w-24 place-items-center rounded-md bg-[#171a21] transition hover:scale-105"
@@ -134,8 +134,8 @@ export default function LoginPage() {
             <button
               type="button"
               aria-label="Entrar com Discord"
-              onClick={() => {
-                login("discord.user@discord.gg", "Player Discord");
+              onClick={async () => {
+                await login("discord.user@discord.gg", undefined, "Player Discord");
                 router.push("/perfil");
               }}
               className="grid h-14 w-24 place-items-center rounded-md bg-[#5865f2] transition hover:scale-105"

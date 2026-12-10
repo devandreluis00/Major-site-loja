@@ -40,7 +40,7 @@ export function HeroCarousel({ items }: HeroCarouselProps) {
       onMouseLeave={() => setPaused(false)}
     >
       <div className="mx-auto max-w-[1760px]">
-        <div className="relative h-[360px] overflow-hidden rounded-xl bg-[#002c2b] shadow-2xl md:h-[560px]">
+        <div className="relative h-[300px] overflow-hidden rounded-xl bg-[#002c2b] shadow-2xl sm:h-[400px] md:h-[560px]">
           {slides.map((slide, index) => (
             <div
               key={slide.id}
@@ -75,12 +75,12 @@ export function HeroCarousel({ items }: HeroCarouselProps) {
             <ChevronRight size={24} />
           </button>
 
-          <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center justify-between gap-4 bg-[#002c2b]/80 p-5 backdrop-blur-sm md:flex-row md:px-8">
+          <div className="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center justify-between gap-3 bg-[#002c2b]/85 p-3.5 backdrop-blur-sm sm:gap-4 sm:p-5 md:flex-row md:px-8">
             <div className="text-center md:text-left">
-              <span className="inline-block rounded-full bg-[#ffbc11]/20 px-3 py-0.5 text-xs font-bold uppercase tracking-wider text-[#ffbc11]">
+              <span className="inline-block rounded-full bg-[#ffbc11]/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#ffbc11] sm:px-3 sm:text-xs">
                 Destaque • {active.category}
               </span>
-              <h1 className="mt-1 text-2xl font-extrabold md:text-3xl">
+              <h1 className="mt-1 text-lg font-extrabold sm:text-2xl md:text-3xl">
                 {active.name}
               </h1>
               <p className="mt-1 hidden max-w-xl text-sm text-white/80 md:line-clamp-2 md:block">
@@ -88,28 +88,28 @@ export function HeroCarousel({ items }: HeroCarouselProps) {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
               <div className="text-right">
                 {active.originalPrice && (
-                  <p className="text-xs text-white/60 line-through">
+                  <p className="text-[11px] text-white/60 line-through sm:text-xs">
                     {formatPrice(active.originalPrice)}
                   </p>
                 )}
-                <p className="text-2xl font-extrabold text-[#ffbc11]">
+                <p className="text-lg font-extrabold text-[#ffbc11] sm:text-2xl">
                   {formatPrice(active.price)}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => addToCart(active)}
-                className="flex h-11 items-center gap-2 rounded-md bg-[#ffbc11] px-4 text-sm font-bold text-[#002c2b] transition hover:brightness-110"
+                className="flex h-9 items-center gap-1.5 rounded-md bg-[#ffbc11] px-3 text-xs font-bold text-[#002c2b] transition hover:brightness-110 sm:h-11 sm:gap-2 sm:px-4 sm:text-sm"
               >
-                <ShoppingCart size={17} />
+                <ShoppingCart size={15} />
                 Adicionar
               </button>
               <Link
                 href={`/produtos/${active.slug}`}
-                className="flex h-11 items-center rounded-md border border-white/30 bg-[#076461] px-4 text-sm font-bold text-white transition hover:border-[#ffbc11] hover:text-[#ffbc11]"
+                className="flex h-9 items-center rounded-md border border-white/30 bg-[#076461] px-3 text-xs font-bold text-white transition hover:border-[#ffbc11] hover:text-[#ffbc11] sm:h-11 sm:px-4 sm:text-sm"
               >
                 Ver detalhes
               </Link>

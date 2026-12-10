@@ -33,8 +33,8 @@ const CURRENCIES = [
 
 export function Header({ searchQuery, onSearchChange }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [walletOpen, setWalletOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [activePrefList, setActivePrefList] = useState<
     "region" | "language" | "currency" | null
   >(null);
@@ -66,16 +66,17 @@ export function Header({ searchQuery, onSearchChange }: HeaderProps) {
 
   const closeAllPopovers = () => {
     setMenuOpen(false);
-    setWalletOpen(false);
     setLangOpen(false);
+    setProfileOpen(false);
     setActivePrefList(null);
   };
 
   const navLinks = [
     { label: "Início", href: "/" },
     { label: "Todos os Jogos", href: "/produtos" },
-    { label: "Moedas de Jogos", href: "/moedas/fortnite" },
+    { label: "Moedas de Jogos", href: "/moedas" },
     { label: "Carrinho", href: "/carrinho" },
+    { label: "Carteira / Adicionar Saldo", href: "/carteira" },
     { label: "Meus Pedidos", href: "/pedidos" },
     { label: "Meu Perfil", href: "/perfil" },
     { label: "Suporte", href: "/suporte" },
@@ -89,31 +90,42 @@ export function Header({ searchQuery, onSearchChange }: HeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-20 bg-[#0a837f] shadow-lg">
-        <div className="mx-auto flex h-full max-w-[1920px] items-center gap-3 px-4 xl:px-10">
-          <button
-            type="button"
-            onClick={() => {
-              setWalletOpen(false);
-              setLangOpen(false);
-              setMenuOpen((open) => !open);
-            }}
-            className="grid size-11 shrink-0 place-items-center rounded-md transition hover:bg-black/15"
-            aria-label="Abrir menu"
-          >
-            {menuOpen ? <X size={28} /> : <Menu size={28} />}
-          </button>
+      <header className="sticky top-0 z-40 h-16 w-full overflow-x-clip bg-[#0a837f] shadow-lg sm:h-20">
+        <div className="mx-auto flex h-full w-full max-w-[1920px] items-center justify-between gap-1 px-2 sm:gap-3 sm:px-4 xl:px-10">
+          <div className="flex min-w-0 items-center gap-1 sm:gap-2">
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                setLangOpen(false);
+                setProfileOpen(false);
+                setMenuOpen(true);
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setLangOpen(false);
+                  setProfileOpen(false);
+                  setMenuOpen((open) => !open);
+                }}
+                className="grid size-8 shrink-0 place-items-center rounded-md transition hover:bg-black/15 sm:size-11"
+                aria-label="Abrir menu"
+              >
+                {menuOpen ? <X size={22} /> : <Menu size={22} />}
+              </button>
+            </div>
 
-          <Link href="/" className="flex shrink-0 items-center gap-1.5">
-            <img
-              src="/fortnite/f91ff.png"
-              alt="Logo Mejor"
-              className="size-11 object-contain"
-            />
-            <span className="text-2xl font-extrabold tracking-wider text-[#ffbc11] sm:text-3xl">
-              MEJOR
-            </span>
-          </Link>
+            <Link href="/" className="flex shrink-0 items-center gap-1 sm:gap-1.5">
+              <img
+                src="/fortnite/f91ff.png"
+                alt="Logo Mejor"
+                className="size-7 object-contain sm:size-11"
+              />
+              <span className="text-lg font-extrabold tracking-wider text-[#ffbc11] sm:text-3xl">
+                MEJOR
+              </span>
+            </Link>
+          </div>
 
           <form
             onSubmit={handleSearchSubmit}
@@ -134,27 +146,39 @@ export function Header({ searchQuery, onSearchChange }: HeaderProps) {
             </button>
           </form>
 
-          <div className="relative ml-auto flex items-center gap-2 sm:gap-3 lg:ml-0">
+          <div className="relative flex shrink-0 items-center gap-0.5 sm:gap-2.5">
             {/* Language / Region / Currency Selector */}
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                setProfileOpen(false);
+                setMenuOpen(false);
+                setLangOpen(true);
+              }}
+              onMouseLeave={() => {
+                setLangOpen(false);
+                setActivePrefList(null);
+              }}
+            >
               <button
                 type="button"
                 onClick={() => {
                   setMenuOpen(false);
-                  setWalletOpen(false);
+                  setProfileOpen(false);
                   setLangOpen((open) => !open);
                   setActivePrefList(null);
                 }}
                 title={`${preferences.region} • ${preferences.language} • ${preferences.currency}`}
-                className="flex items-center gap-1 rounded-md px-2 py-2 text-black/85 transition hover:bg-black/15"
+                className="flex items-center gap-0.5 rounded-md p-1.5 text-black/85 transition hover:bg-black/15 sm:gap-1 sm:px-2 sm:py-2"
                 aria-label="Selecionar idioma, região e moeda"
               >
-                <Globe2 size={24} />
-                <ChevronDown size={15} />
+                <Globe2 size={20} className="sm:size-6" />
+                <ChevronDown size={13} className="hidden sm:block" />
               </button>
 
               {langOpen && (
-                <div className="absolute right-0 top-14 z-50 w-72 rounded-xl border border-[#ffbc11]/60 bg-[#055a56] p-4 text-white shadow-2xl">
+                <div className="fixed right-3 top-[64px] z-50 pt-2 sm:absolute sm:right-0 sm:top-full">
+                  <div className="w-[calc(100vw-1.5rem)] max-w-72 rounded-xl border border-[#ffbc11]/60 bg-[#055a56] p-4 text-white shadow-2xl sm:w-72">
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <h3 className="text-base font-bold leading-snug">
@@ -334,6 +358,7 @@ export function Header({ searchQuery, onSearchChange }: HeaderProps) {
                     </div>
                   </div>
                 </div>
+                </div>
               )}
             </div>
 
@@ -341,115 +366,141 @@ export function Header({ searchQuery, onSearchChange }: HeaderProps) {
             <Link
               href="/carrinho"
               aria-label="Carrinho"
-              className="relative grid size-11 place-items-center rounded-md transition hover:bg-black/15"
+              className="relative grid size-8 place-items-center rounded-md transition hover:bg-black/15 sm:size-11"
             >
-              <ShoppingCart size={24} className="text-black/85" />
+              <ShoppingCart size={19} className="text-black/85 sm:size-6" />
               {cartCount > 0 && (
                 <span
                   title={`${cartCount} ${cartCount === 1 ? "item" : "itens"} no carrinho`}
-                  className="absolute right-1.5 top-1.5 flex size-3.5 items-center justify-center rounded-full bg-[#ffbc11] ring-2 ring-[#0a837f]"
+                  className="absolute right-0.5 top-0.5 flex size-2.5 items-center justify-center rounded-full bg-[#ffbc11] ring-2 ring-[#0a837f] sm:right-1.5 sm:top-1.5 sm:size-3.5"
                 />
               )}
             </Link>
 
-            {/* Wallet ($) icon with mini-menu */}
-            <div className="relative">
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setLangOpen(false);
-                  setWalletOpen((open) => !open);
-                }}
-                aria-label="Abrir carteira"
-                className="grid size-11 place-items-center rounded-md text-black/85 transition hover:bg-black/15"
+            {/* Profile & Wallet icon with unified mini preview */}
+            <div
+              className="relative"
+              onMouseEnter={() => {
+                setLangOpen(false);
+                setMenuOpen(false);
+                setProfileOpen(true);
+              }}
+              onMouseLeave={() => setProfileOpen(false)}
+            >
+              <Link
+                href={user.loggedIn ? "/perfil" : "/login"}
+                onClick={() => setProfileOpen(false)}
+                title={user.loggedIn ? user.displayName : "Entrar"}
+                className="grid size-8 place-items-center rounded-full border border-white/40 bg-[#002c2b]/40 transition hover:border-[#ffbc11] hover:text-[#ffbc11] sm:size-10"
               >
-                <DollarSign size={24} strokeWidth={2.4} />
-              </button>
+                <User size={16} className="sm:size-5" />
+              </Link>
 
-              {walletOpen && (
-                <div className="absolute right-0 top-14 z-50 w-72 overflow-hidden rounded-2xl border border-white/25 bg-[#055a56] text-white shadow-2xl">
-                  {/* Top card: Avatar + Carteira + Saldo + X */}
-                  <div className="relative flex items-center gap-3.5 border-b border-white/20 p-4">
-                    <div className="grid size-12 shrink-0 place-items-center rounded-full bg-[#e6daf7] text-lg font-bold text-[#3b2e5a]">
-                      {user.displayName.charAt(0).toUpperCase()}
+              {profileOpen && (
+                <div className="fixed right-3 top-[64px] z-50 pt-2 sm:absolute sm:right-0 sm:top-full">
+                  <div className="w-[calc(100vw-1.5rem)] max-w-72 overflow-hidden rounded-2xl border border-white/25 bg-[#055a56] text-white shadow-2xl sm:w-72">
+                    <div className="flex items-center gap-3 border-b border-white/15 p-4">
+                      <div className="grid size-11 shrink-0 place-items-center rounded-full bg-[#002c2b] text-base font-extrabold text-[#ffbc11]">
+                        {user.displayName.charAt(0).toUpperCase()}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-extrabold text-white">
+                          Olá, {user.displayName}
+                        </p>
+                        <p className="truncate text-xs text-white/75">
+                          {user.loggedIn
+                            ? user.email
+                            : "Entre para salvar pedidos"}
+                        </p>
+                      </div>
                     </div>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-base font-bold text-white">Carteira</p>
-                      <p className="text-sm text-white/85">
-                        Saldo: {formatPrice(user.balance)}
-                      </p>
+
+                    {/* Carteira integrada */}
+                    <div className="border-b border-white/15 bg-[#002c2b]/45 px-4 py-3">
+                      <div className="flex items-center justify-between">
+                        <span className="flex items-center gap-1.5 text-xs font-bold text-white/80">
+                          <DollarSign size={14} className="text-[#ffbc11]" />
+                          Carteira
+                        </span>
+                        <span className="text-sm font-extrabold text-[#ffbc11]">
+                          {formatPrice(user.balance)}
+                        </span>
+                      </div>
+                      <Link
+                        href="/carteira"
+                        onClick={() => setProfileOpen(false)}
+                        className="mt-2 block w-full rounded-md bg-[#076461] py-1.5 text-center text-xs font-bold text-[#ffbc11] transition hover:bg-[#ffbc11] hover:text-[#002c2b]"
+                      >
+                        + Adicionar Saldo
+                      </Link>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setWalletOpen(false)}
-                      aria-label="Fechar carteira"
-                      className="self-start rounded p-1 text-black/80 transition hover:bg-black/15 hover:text-white"
-                    >
-                      <X size={18} />
-                    </button>
-                  </div>
 
-                  {/* Action rows */}
-                  <div className="divide-y divide-white/10 py-1">
-                    <button
-                      type="button"
-                      onClick={() => addBalance(50)}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-medium transition hover:bg-[#076461]"
-                    >
-                      <span className="grid size-6 place-items-center rounded-full border border-[#ffbc11] text-[#ffbc11]">
-                        <Star size={12} className="fill-[#ffbc11]" />
-                      </span>
-                      <span className="flex-1">Adicionar Saldo (+R$ 50)</span>
-                      <span className="text-xs text-[#ffbc11]">▶</span>
-                    </button>
-
-                    <Link
-                      href="/perfil"
-                      onClick={() => setWalletOpen(false)}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-medium transition hover:bg-[#076461]"
-                    >
-                      <span className="grid size-6 place-items-center rounded-full border border-[#ffbc11] text-[#ffbc11]">
-                        <Star size={12} className="fill-[#ffbc11]" />
-                      </span>
-                      <span className="flex-1 truncate">
-                        Ver detalhes da conta...
-                      </span>
-                      <span className="text-xs text-[#ffbc11]">▶</span>
-                    </Link>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        logout();
-                        setWalletOpen(false);
-                        router.push("/login");
-                      }}
-                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm font-medium transition hover:bg-[#076461]"
-                    >
-                      <span className="grid size-6 place-items-center rounded-full border border-[#ffbc11] text-[#ffbc11]">
-                        <Star size={12} className="fill-[#ffbc11]" />
-                      </span>
-                      <span className="flex-1">Sair</span>
-                      <span className="text-xs text-[#ffbc11]">▶</span>
-                    </button>
+                    <div className="divide-y divide-white/10 text-xs font-semibold">
+                      {user.loggedIn ? (
+                        <>
+                          <Link
+                            href="/perfil"
+                            onClick={() => setProfileOpen(false)}
+                            className="block px-4 py-2.5 transition hover:bg-[#076461] hover:text-[#ffbc11]"
+                          >
+                            Ver detalhes da conta
+                          </Link>
+                          <Link
+                            href="/pedidos"
+                            onClick={() => setProfileOpen(false)}
+                            className="block px-4 py-2.5 transition hover:bg-[#076461] hover:text-[#ffbc11]"
+                          >
+                            Meus Pedidos
+                          </Link>
+                          {user.isAdmin && (
+                            <Link
+                              href="/admin"
+                              onClick={() => setProfileOpen(false)}
+                              className="block px-4 py-2.5 text-[#ffbc11] transition hover:bg-[#076461]"
+                            >
+                              Painel Administrativo
+                            </Link>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              logout();
+                              setProfileOpen(false);
+                              router.push("/login");
+                            }}
+                            className="block w-full px-4 py-2.5 text-left text-red-300 transition hover:bg-[#076461]"
+                          >
+                            Sair da conta
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <Link
+                            href="/login"
+                            onClick={() => setProfileOpen(false)}
+                            className="block px-4 py-2.5 text-[#ffbc11] transition hover:bg-[#076461]"
+                          >
+                            Entrar na conta
+                          </Link>
+                          <Link
+                            href="/registrar"
+                            onClick={() => setProfileOpen(false)}
+                            className="block px-4 py-2.5 transition hover:bg-[#076461]"
+                          >
+                            Criar nova conta
+                          </Link>
+                        </>
+                      )}
+                    </div>
                   </div>
                 </div>
               )}
             </div>
-
-            <Link
-              href={user.loggedIn ? "/perfil" : "/login"}
-              title={user.loggedIn ? user.displayName : "Entrar"}
-              className="hidden size-10 place-items-center rounded-full border border-white/40 bg-[#002c2b]/40 transition hover:border-[#ffbc11] hover:text-[#ffbc11] sm:grid"
-            >
-              <User size={20} />
-            </Link>
           </div>
         </div>
       </header>
 
-      {(menuOpen || walletOpen || langOpen) && (
+      {(menuOpen || langOpen || profileOpen) && (
         <div
           className="fixed inset-0 z-30 bg-black/30"
           onClick={closeAllPopovers}
@@ -457,7 +508,10 @@ export function Header({ searchQuery, onSearchChange }: HeaderProps) {
       )}
 
       {menuOpen && (
-        <nav className="fixed left-4 top-24 z-50 w-72 rounded-lg border border-white/15 bg-[#076461] p-3 shadow-2xl">
+        <nav
+          onMouseLeave={() => setMenuOpen(false)}
+          className="fixed left-4 top-20 z-50 w-72 rounded-lg border border-white/15 bg-[#076461] p-3 shadow-2xl"
+        >
           <div className="mb-3 lg:hidden">
             <form
               onSubmit={(e) => {

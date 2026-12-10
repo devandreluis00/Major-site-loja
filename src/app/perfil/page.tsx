@@ -123,6 +123,12 @@ export default function ProfilePage() {
               <div className="rounded-md bg-[#002c2b] px-4 py-2 text-xl font-extrabold text-[#ffbc11]">
                 {formatPrice(user.balance)}
               </div>
+              <Link
+                href="/carteira"
+                className="inline-flex items-center gap-1 rounded-md bg-[#002c2b] px-3.5 py-1.5 text-xs font-extrabold text-white transition hover:bg-white hover:text-[#002c2b]"
+              >
+                <Plus size={14} /> Adicionar Saldo
+              </Link>
               {user.loggedIn && (
                 <button
                   type="button"

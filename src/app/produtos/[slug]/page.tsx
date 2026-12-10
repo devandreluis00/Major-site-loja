@@ -1,8 +1,9 @@
 "use client";
 
-import { Suspense, use, useMemo, useState } from "react";
+import { Suspense, use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 import {
   ChevronDown,
   ChevronUp,
@@ -13,7 +14,8 @@ import {
 } from "lucide-react";
 import { Header } from "@/app/components/layout/Header";
 import { Footer } from "@/app/components/layout/Footer";
-import { formatPrice } from "@/lib/catalog";
+import { PlatformBadges } from "@/app/components/products/PlatformBadges";
+import { formatPrice, ProductReview } from "@/lib/catalog";
 import { useStore } from "@/context/StoreContext";
 
 function ProductDetailContent({
@@ -30,11 +32,43 @@ function ProductDetailContent({
     [products, slug]
   );
 
+  useEffect(() => {
+    if (!product) return;
+    try {
+      const raw = localStorage.getItem("mejor_recently_viewed");
+      const list: string[] = raw ? JSON.parse(raw) : [];
+      const updated = [
+        product.id,
+        ...list.filter((id) => id !== product.id),
+      ].slice(0, 8);
+      localStorage.setItem("mejor_recently_viewed", JSON.stringify(updated));
+
+      const rawCounts = localStorage.getItem("mejor_view_counts");
+      const counts: Record<string, number> = rawCounts ? JSON.parse(rawCounts) : {};
+      counts[product.id] = (counts[product.id] ?? 0) + 1;
+      localStorage.setItem("mejor_view_counts", JSON.stringify(counts));
+    } catch {
+      // Ignore storage errors
+    }
+  }, [product]);
+
   const [activeImage, setActiveImage] = useState(0);
   const [openRelated, setOpenRelated] = useState(true);
   const [openDetails, setOpenDetails] = useState(false);
   const [openRequirements, setOpenRequirements] = useState(false);
   const [openReviews, setOpenReviews] = useState(false);
+
+  const [reviews, setReviews] = useState<ProductReview[]>([]);
+  const [reviewRating, setReviewRating] = useState(5);
+  const [hoverRating, setHoverRating] = useState(0);
+  const [reviewComment, setReviewComment] = useState("");
+  const [submittingReview, setSubmittingReview] = useState(false);
+
+  useEffect(() => {
+    if (product) {
+      setReviews(product.reviews ?? []);
+    }
+  }, [product]);
 
   if (!product) {
     return (
@@ -70,6 +104,48 @@ function ProductDetailContent({
   const handleBuyNow = () => {
     addToCart(product);
     router.push("/carrinho");
+  };
+
+  const handleSubmitReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = reviewComment.trim();
+    if (!trimmed) {
+      toast.error("Escreva um comentário antes de enviar.");
+      return;
+    }
+
+    setSubmittingReview(true);
+    try {
+      const res = await fetch(`/api/products/${product.slug}/reviews`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          rating: reviewRating,
+          comment: trimmed,
+        }),
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        toast.error(data.error || "Não foi possível enviar sua avaliação.");
+        return;
+      }
+
+      if (Array.isArray(data.reviews)) {
+        setReviews(data.reviews);
+      } else if (data.review) {
+        setReviews((prev) => [...prev, data.review]);
+      }
+
+      setReviewComment("");
+      setReviewRating(5);
+      toast.success("Avaliação enviada com sucesso!");
+    } catch {
+      toast.error("Erro de conexão ao enviar avaliação.");
+    } finally {
+      setSubmittingReview(false);
+    }
   };
 
   return (
@@ -151,20 +227,8 @@ function ProductDetailContent({
                 </button>
               </div>
 
-              {/* Platform badge */}
-              <div className="mt-6 flex items-center gap-3 rounded-sm border border-white/30 bg-gradient-to-r from-[#076461] via-[#2b7454] to-[#b59c2e] px-5 py-2.5 shadow">
-                <div className="grid size-9 place-items-center rounded-full bg-white text-[#002c2b]">
-                  <Gamepad2 size={20} />
-                </div>
-                <div className="text-left leading-tight">
-                  <p className="text-sm font-extrabold text-white">
-                    {product.platform.split(" ")[0]}
-                  </p>
-                  <p className="text-xs font-semibold text-white/90">
-                    {product.platform.split(" ").slice(1).join(" ") || "PC Digital"}
-                  </p>
-                </div>
-              </div>
+              {/* Platform badges with official logos */}
+              <PlatformBadges platform={product.platform} />
             </div>
 
             {/* Info cards row: Age Rating + Regions */}
@@ -329,17 +393,75 @@ function ProductDetailContent({
               onClick={() => setOpenReviews((v) => !v)}
               className="flex w-full items-center justify-between px-5 py-2.5 text-left font-bold text-[#ffbc11] transition hover:bg-[#0a837f]"
             >
-              <span>Avaliações de clientes ({product.reviews.length})</span>
+              <span>Avaliações de clientes ({reviews.length})</span>
               {openReviews ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
             </button>
             {openReviews && (
               <div className="space-y-4 border-t border-white/10 bg-[#002c2b]/50 p-5 text-sm">
-                {product.reviews.length === 0 ? (
+                <form
+                  onSubmit={handleSubmitReview}
+                  className="rounded-md border border-white/15 bg-[#076461]/50 p-4"
+                >
+                  <h3 className="font-bold text-[#ffbc11]">Deixe sua avaliação</h3>
+                  <div className="mt-2 flex items-center gap-1">
+                    {Array.from({ length: 5 }).map((_, i) => {
+                      const starValue = i + 1;
+                      const active = starValue <= (hoverRating || reviewRating);
+                      return (
+                        <button
+                          key={starValue}
+                          type="button"
+                          onClick={() => setReviewRating(starValue)}
+                          onMouseEnter={() => setHoverRating(starValue)}
+                          onMouseLeave={() => setHoverRating(0)}
+                          aria-label={`Avaliar com ${starValue} estrela${starValue > 1 ? "s" : ""}`}
+                          className="p-0.5 transition hover:scale-110"
+                        >
+                          <Star
+                            size={20}
+                            className={
+                              active
+                                ? "fill-[#ffbc11] text-[#ffbc11]"
+                                : "text-white/35"
+                            }
+                          />
+                        </button>
+                      );
+                    })}
+                    <span className="ml-2 text-xs text-white/75">
+                      {reviewRating} de 5
+                    </span>
+                  </div>
+
+                  <textarea
+                    value={reviewComment}
+                    onChange={(e) => setReviewComment(e.target.value)}
+                    maxLength={500}
+                    rows={3}
+                    placeholder="Conte o que você achou deste jogo..."
+                    className="mt-3 w-full rounded-md border border-white/20 bg-[#002c2b]/80 px-3 py-2 text-sm text-white placeholder:text-white/45 focus:border-[#ffbc11] focus:outline-none"
+                  />
+
+                  <div className="mt-2 flex items-center justify-between gap-3">
+                    <span className="text-xs text-white/60">
+                      {reviewComment.length}/500 caracteres
+                    </span>
+                    <button
+                      type="submit"
+                      disabled={submittingReview}
+                      className="rounded-md bg-[#ffbc11] px-4 py-2 text-xs font-bold text-[#002c2b] shadow transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {submittingReview ? "Enviando..." : "Enviar avaliação"}
+                    </button>
+                  </div>
+                </form>
+
+                {reviews.length === 0 ? (
                   <p className="text-white/70">
                     Ainda não há avaliações para este jogo. Seja o primeiro a avaliar após a compra!
                   </p>
                 ) : (
-                  product.reviews.map((rev) => (
+                  reviews.map((rev) => (
                     <div
                       key={rev.id}
                       className="rounded-md bg-[#076461]/70 p-4"
